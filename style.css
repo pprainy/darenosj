@@ -1753,3 +1753,25 @@ body { min-height: 100vh; min-height: 100dvh; }
 .instagram .ig-likes,.instagram .ig-caption{margin-left:12px;margin-right:12px}
 .instagram .ig-profile{padding:8px 14px}
 .instagram .ig-profile-heading{font-size:18px}
+
+
+/* iMessage reference treatment, scoped only to the Messages app. */
+.app-view[data-app="messages"] .chat-app{background:#f7f7f9;color:#111;display:flex;flex-direction:column;height:100%}
+.app-view[data-app="messages"] .chat-nav{height:108px;min-height:108px;background:#e8e8ed;border-bottom:1px solid #dddde2;display:grid;grid-template-columns:42px 1fr 42px;align-items:center;padding:25px 12px 8px}
+.app-view[data-app="messages"] .chat-nav>button{color:#0784d6;font-size:30px}
+.app-view[data-app="messages"] .chat-nav-person{display:flex;flex-direction:column;align-items:center;gap:3px}
+.app-view[data-app="messages"] .chat-nav-person .contact-avatar{display:none}
+.app-view[data-app="messages"] .chat-nav-person:before{content:"";width:58px;height:58px;border-radius:50%;background:#aeb4bd;display:block}
+.app-view[data-app="messages"] .chat-nav-person strong{font-size:14px;font-weight:600}
+.app-view[data-app="messages"] .chat-nav-tools button{color:#0784d6;font-size:0}
+.app-view[data-app="messages"] .chat-history{background:#f7f7f9;padding:18px 16px 12px;gap:12px}
+.app-view[data-app="messages"] .chat-line{max-width:82%;margin:3px 0}
+.app-view[data-app="messages"] .chat-line.mine{margin-left:auto}
+.app-view[data-app="messages"] .chat-bubble{border-radius:20px;padding:9px 13px;font-size:16px;line-height:1.3;box-shadow:none}
+.app-view[data-app="messages"] .chat-line.mine .chat-bubble{background:#0789e8;color:#fff;border-bottom-right-radius:6px}
+.app-view[data-app="messages"] .chat-line.theirs .chat-bubble{background:#e5e5ea;color:#111;border-bottom-left-radius:6px}
+.app-view[data-app="messages"] .chat-time{font-size:10px;color:#8e8e93}
+.app-view[data-app="messages"] .chat-compose{background:#f7f7f9;border-top:1px solid #e2e2e6;padding:9px 12px max(12px,env(safe-area-inset-bottom));gap:8px}
+.app-view[data-app="messages"] .chat-attach{width:34px;height:34px;border-radius:50%;background:#e5e5ea;color:#8e8e93;font-size:25px}
+.app-view[data-app="messages"] .chat-compose input{height:42px;border:1px solid #d4d4d9;border-radius:22px;background:#fff;padding:0 15px;font-size:15px}
+.app-view[data-app="messages"] .chat-compose button[data-action="send-chat"]{background:#0789e8;color:#fff;border-radius:18px;padding:0 12px}
