@@ -1799,3 +1799,21 @@ body { min-height: 100vh; min-height: 100dvh; }
 .sim-app.xiaohongshu .xhs-home-head+.xhs-tabs button.active:after{display:none}
 .xhs-mall-categories button i{font-style:normal;width:44px;height:44px;border-radius:50%;background:#f6f6f6;display:grid;place-items:center}
 .xhs-mall-categories button i svg{width:23px;height:23px;fill:none;stroke:#333;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+
+/* Xiaohongshu category rail: match the supplied compact, evenly spaced row. */
+.sim-app.xiaohongshu .xhs-home-head+.xhs-tabs{display:flex;align-items:center;justify-content:space-between;gap:0;width:100%;height:40px;min-height:40px;padding:0 13px 7px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;border:0;scrollbar-width:none}
+.sim-app.xiaohongshu .xhs-home-head+.xhs-tabs::-webkit-scrollbar{display:none}
+.sim-app.xiaohongshu .xhs-home-head+.xhs-tabs button{flex:0 0 auto;padding:0 2px 5px;font-size:14px;line-height:20px;font-weight:500;color:#777;border:0;background:transparent}
+.sim-app.xiaohongshu .xhs-home-head+.xhs-tabs button.active{color:#222;font-weight:700;border:0}
+.sim-app.xiaohongshu .xhs-home-head+.xhs-tabs button.active:after{display:none}
+/* Messages app uses a clean iMessage header: no contact portrait/name above the conversation. */
+.sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-nav{height:48px;min-height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#e8e8ed;border-bottom:1px solid #dedee3}
+.sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-nav-person{display:none!important}
+.sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-nav-person:before{display:none!important;content:none!important}
+.sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-nav>button{flex:0 0 38px;text-align:left}
+.sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-nav-tools{margin-left:auto}
+.sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-nav-tools button{font-size:0;width:38px;height:38px}
+.sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-line .chat-sender,
+.sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-line .sender-name,
+.sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-line .contact-avatar{display:none!important}
+.sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-history{padding-top:18px}
