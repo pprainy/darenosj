@@ -1930,3 +1930,7 @@ body { min-height: 100vh; min-height: 100dvh; }
 /* Keep only real actions in the Notes editor toolbar. */
 .notes-edit-toolbar{justify-content:space-between!important}
 .notes-edit-toolbar button{flex:0 0 40px!important}
+
+/* Keep removed Notes actions visible as inactive toolbar icons. */
+.notes-edit-toolbar .notes-tool-inactive{opacity:.48;cursor:default;pointer-events:none}
+.notes-edit-toolbar .notes-tool-inactive:disabled{background:transparent}
