@@ -1860,3 +1860,16 @@ body { min-height: 100vh; min-height: 100dvh; }
 .phone-call-control:nth-child(5){grid-column:3!important;grid-row:2!important}
 .phone-call-overlay .phone-hangup{grid-column:2!important;grid-row:2!important;width:72px!important;height:72px!important;flex:0 0 72px!important;margin:0!important;transform:none!important}
 .phone-call-overlay .phone-hangup svg{width:30px!important;height:30px!important;transform:none!important}
+
+.ig-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:0 -14px}
+.ig-profile-post{position:relative;display:grid;place-items:center;aspect-ratio:1/1;min-width:0;overflow:hidden;padding:0;border:0;background:#e9e9ed;color:#555}
+.ig-profile-post img{width:100%;height:100%;object-fit:cover;display:block}
+.ig-profile-post>span{display:-webkit-box;padding:8px;font-size:10px;line-height:1.35;text-align:left;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.voice-stop-button .ui-icon,.voice-recording-symbol .ui-icon{width:21px;height:21px;stroke:currentColor;stroke-width:1.8}
+.voice-stop-button{display:grid;place-items:center}
+.browser-form>span .ui-icon{width:17px;height:17px}
+.browser-compass .ui-icon{width:48px;height:48px;stroke-width:1.35}
+.browser-shortcuts span .ui-icon{width:25px;height:25px;stroke:currentColor;stroke-width:1.7}
+.browser-privacy>span .ui-icon{width:25px;height:25px;stroke:currentColor}
+.browser-bottom span{display:grid;place-items:center}
+.browser-bottom span .ui-icon{width:20px;height:20px;stroke:currentColor;stroke-width:1.8}
