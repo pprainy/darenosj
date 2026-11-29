@@ -411,8 +411,9 @@ function renderApp(name){
  const c=appContent;
  const wrap=(inner,sub='')=>`<div class="sim-app ${name}"><div class="sim-app-subtitle">${sub}</div>${inner}</div>`;
  if(name==='notes'){
+  appView.classList.remove('notes-editing');
   const notes=saved.notes||[];
-  c.innerHTML=wrap(`<div class="notes-topline"><span class="notes-account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19h10a3 3 0 0 0 0-6h-1a5 5 0 0 0-9.7-1.5A3.8 3.8 0 0 0 7 19Z"/></svg>所有 iCloud</span><span>${notes.length} 条备忘录</span></div><div class="notes-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="notesSearch" type="search" placeholder="搜索备忘录"></div><div class="notes-section-title">备忘录</div><div id="noteEditor"></div><div class="notes-list">${notes.length?notes.map((n,i)=>`<button class="notes-row" data-action="edit-note" data-index="${i}"><span class="notes-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5v5h4M9 12h6M9 15.5h6"/></svg></span><span class="notes-row-copy"><b>${esc(n.title||'新备忘录')}</b><small>${esc((n.body||'没有其他内容').replace(/\\s+/g,' ').slice(0,90))}</small><time>${esc(n.date||'最近')}</time></span><span class="notes-chevron">›</span></button>`).join(''):emptyState('','还没有备忘录','点击右下角新建，记录想法')}</div><button class="notes-compose" data-action="new-note" aria-label="新建备忘录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`,'');return;
+  c.innerHTML=wrap(`<div class="notes-topline"><span class="notes-account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19h10a3 3 0 0 0 0-6h-1a5 5 0 0 0-9.7-1.5A3.8 3.8 0 0 0 7 19Z"/></svg>所有 iCloud</span><span>${notes.length} 条备忘录</span></div><div class="notes-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="notesSearch" type="search" placeholder="搜索备忘录"></div><div class="notes-section-title">备忘录</div><div class="notes-list">${notes.length?notes.map((n,i)=>`<button class="notes-row" data-action="edit-note" data-index="${i}"><span class="notes-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5v5h4M9 12h6M9 15.5h6"/></svg></span><span class="notes-row-copy"><b>${esc(n.title||'新备忘录')}</b><small>${esc((n.body||'没有其他内容').replace(/\\s+/g,' ').slice(0,90))}</small><time>${esc(n.date||'最近')}</time></span><span class="notes-chevron">›</span></button>`).join(''):emptyState('','还没有备忘录','点击右下角新建，记录想法')}</div><button class="notes-compose" data-action="new-note" aria-label="新建备忘录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`,'');return;
  }
  if(name==='contacts'){
   const contacts=saved.contacts||[];
@@ -643,7 +644,25 @@ if(name==='browser'){
 }
 function openPhotoViewer(src,index=0){let viewer=$('#photoViewer');if(!viewer){viewer=document.createElement('div');viewer.id='photoViewer';viewer.className='photo-viewer';viewer.innerHTML='<button class="photo-viewer-close" aria-label="返回">‹</button><span class="photo-viewer-index"></span><img alt="照片大图">';$('.phone-frame').appendChild(viewer);viewer.addEventListener('click',e=>{if(e.target===viewer||e.target.closest('.photo-viewer-close'))viewer.classList.remove('open')})}viewer.querySelector('img').src=src;viewer.querySelector('.photo-viewer-index').textContent=String(index+1);viewer.classList.add('open')}
 function contactRow(p,i){return `<div class="sim-list-row">${avatarMarkup(p.name)}<span><b>${esc(p.name)}</b><small>${esc(p.phone)}</small><small>${esc(p.note||'')}</small></span></div>`}
-function editorNote(index=null){const n=index===null?{title:'',body:''}:saved.notes[index];$('#noteEditor').innerHTML=`<div class="editor-card notes-editor"><div class="notes-editor-heading"><span>${index===null?'新备忘录':'编辑备忘录'}</span><span>iCloud</span></div><input id="noteTitle" class="notes-title-input" value="${esc(n.title)}" placeholder="标题"><textarea id="noteBody" class="notes-body-input" rows="8" placeholder="开始输入...">${esc(n.body)}</textarea><div class="notes-editor-actions">${actionButton('完成','save-note')}${actionButton('取消','cancel-editor','secondary')}</div><input type="hidden" id="noteIndex" value="${index===null?'':index}"></div>`}
+function editorNote(index=null){
+ const n=index===null?{title:'',body:''}:saved.notes[index];
+ appView.classList.add('notes-editing');
+ appContent.innerHTML='<div class="sim-app notes notes-full-editor">'+
+ '<div class="notes-editor-nav"><button type="button" data-action="notes-back" aria-label="返回备忘录列表"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg><span>备忘录</span></button><span class="notes-icloud">iCloud</span><button type="button" data-action="save-note" class="notes-done">完成</button></div>'+
+ '<div class="notes-editor-meta">'+(index===null?'新建备忘录':esc(n.date||'最近编辑'))+'</div>'+
+ '<input id="noteTitle" class="notes-title-input" value="'+esc(n.title)+'" placeholder="标题" aria-label="标题">'+
+ '<textarea id="noteBody" class="notes-body-input" placeholder="开始输入..." aria-label="备忘录内容">'+esc(n.body)+'</textarea>'+
+ '<input type="hidden" id="noteIndex" value="'+(index===null?'':index)+'">'+
+ '<div class="notes-edit-toolbar"><button type="button" data-action="note-checklist" aria-label="插入清单"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="6" height="6" rx="1"/><path d="m5 7 1.5 1.5L9 5.8M13 7h7M3.5 15h6v6h-6zM13 18h7"/></svg></button><button type="button" data-action="note-divider" aria-label="插入分隔线"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 6h16M4 18h16"/></svg></button>'+(index===null?'':'<button type="button" data-action="delete-note" class="notes-delete" aria-label="删除备忘录"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button>')+'</div></div>';
+}
+function saveCurrentNote(showToast=true){
+ const title=$('#noteTitle')?.value.trim()||'',body=$('#noteBody')?.value.trim()||'',v=$('#noteIndex')?.value;
+ if(!title&&!body){if(showToast)toast('先写一点内容吧');return false}
+ saved.notes=saved.notes||[];
+ const item={title:title||body.split('\n')[0].slice(0,30)||'新备忘录',body,date:new Date().toLocaleString()};
+ if(v===''||v==null)saved.notes.unshift(item);else saved.notes[Number(v)]=item;
+ persist();if(showToast)toast('备忘录已保存');return true;
+}
 function renderEditor(id,html){const el=$('#'+id);if(el)el.innerHTML=html}
 function createCallId(){return 'call-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)}
 let phoneCallTimer=null,phoneCallDurationTimer=null;
@@ -717,10 +736,13 @@ appContent.addEventListener('click',async e=>{
   if(act==='x-reply'){const user=e.target.closest('[data-user]')?.dataset.user;saved.xReplyOpen=user||'shinyu';persist();renderApp('x');return}
   if(act==='x-publish-reply'){const u=e.target.closest('[data-user]')?.dataset.user,body=$('#xReplyInput')?.value.trim();if(!body||!u){toast('先写下回复内容');return}saved.xReplies=saved.xReplies||{};saved.xReplies[u]=saved.xReplies[u]||[];saved.xReplies[u].push(body);persist();renderApp('x');return}
   if(act==='x-repost'){toast('已模拟转发');return}
-  if(act==='new-note')editorNote();
-  if(act==='edit-note')editorNote(index);
-  if(act==='cancel-editor')renderEditor('noteEditor','');
-  if(act==='save-note'){const title=$('#noteTitle').value.trim(),body=$('#noteBody').value.trim(),v=$('#noteIndex').value;if(!body&&!title){toast('先写一点内容吧');return}saved.notes=saved.notes||[];const item={title:title||'新备忘录',body,date:new Date().toLocaleString()};if(v==='')saved.notes.unshift(item);else saved.notes[Number(v)]=item;persist();renderApp('notes');toast('备忘录已保存')}
+  if(act==='new-note'){editorNote();return}
+  if(act==='edit-note'){editorNote(index);return}
+  if(act==='notes-back'){saveCurrentNote(false);renderApp('notes');return}
+  if(act==='save-note'){saveCurrentNote(true);return}
+  if(act==='note-checklist'){const body=$('#noteBody');if(body){const a=body.selectionStart,b=body.selectionEnd,selected=body.value.slice(a,b)||'';body.setRangeText(selected?selected.split('\n').map(line=>'- [ ] '+line).join('\n'):'- [ ] ',a,b,'end');body.focus()}return}
+  if(act==='note-divider'){const body=$('#noteBody');if(body){body.setRangeText('\n────────\n',body.selectionStart,body.selectionEnd,'end');body.focus()}return}
+  if(act==='delete-note'){const v=$('#noteIndex')?.value;if(v!==''&&v!=null){saved.notes.splice(Number(v),1);persist();renderApp('notes');toast('备忘录已删除')}return}
   if(act==='new-contact')renderEditor('contactEditor',`<div class="editor-card">${field('姓名','newContactName','','输入姓名')}${field('电话号码','newContactPhone','','输入号码')}${field('备注','newContactNote','','选填')}${actionButton('保存联系人','save-contact')}${actionButton('取消','cancel-contact','secondary')}</div>`);
   if(act==='cancel-contact')renderEditor('contactEditor','');
   if(act==='save-contact'){const name=$('#newContactName').value.trim(),phone=$('#newContactPhone').value.trim(),note=$('#newContactNote').value.trim();if(!name){toast('请填写姓名');return}saved.contacts=saved.contacts||[{name:'小雨',phone:'138 0000 1107',note:'好朋友'},{name:'妈妈',phone:'138 0000 0001',note:'家人'}];saved.contacts.unshift({name,phone,note});persist();renderApp(currentApp==='phone'?'phone':'contacts');toast('联系人已保存')}
