@@ -1676,3 +1676,12 @@ body { min-height: 100vh; min-height: 100dvh; }
 .kakaotalk .social-feature-list>button>span svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 .kakaotalk .social-chat-tools button svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .kakaotalk .social-open-hero button{cursor:pointer;}
+
+
+/* WeChat bottom navigation: consistent SVG line icons and native green active state. */
+.wechat .social-tabbar button{gap:3px;color:#92979b;}
+.wechat .social-tabbar button span{width:25px;height:25px;display:grid;place-items:center;font-size:0;line-height:1;}
+.wechat .social-tabbar button span svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;}
+.wechat .social-tabbar button.active{color:#07c160;}
+.wechat .social-tabbar button.active span svg{stroke-width:1.9;}
+.wechat .social-tabbar button small{font-size:10px;line-height:13px;font-weight:500;}
