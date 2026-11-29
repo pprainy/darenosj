@@ -1817,3 +1817,28 @@ body { min-height: 100vh; min-height: 100dvh; }
 .sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-line .sender-name,
 .sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-line .contact-avatar{display:none!important}
 .sim-app.chat-app:not(.kakao-chat):not(.wechat-chat) .chat-history{padding-top:18px}
+
+
+/* SMS reference header: show the actual contact avatar and name in the top bar. */
+.app-view[data-app="messages"] .sim-app.chat-app .chat-nav-person{display:flex!important;visibility:visible!important;flex:1 1 auto!important;align-items:center!important;justify-content:center!important;flex-direction:row!important;gap:9px!important;min-width:0!important;height:100%!important;margin:0!important;padding:0 4px!important;position:static!important;transform:none!important}
+.app-view[data-app="messages"] .sim-app.chat-app .chat-nav-person .chat-nav-avatar{display:grid!important;visibility:visible!important;width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:50%!important;overflow:hidden!important}
+.app-view[data-app="messages"] .sim-app.chat-app .chat-nav-person .chat-nav-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+.app-view[data-app="messages"] .sim-app.chat-app .chat-nav-person:before{content:none!important;display:none!important}
+.app-view[data-app="messages"] .sim-app.chat-app .chat-nav-person strong{display:block!important;font-size:16px!important;font-weight:600!important;line-height:1.2!important;white-space:nowrap!important;color:#202127!important}
+.app-view[data-app="messages"] .sim-app.chat-app .chat-nav{justify-content:space-between!important}
+.app-view[data-app="messages"] .sms-translation{padding:2px 4px 0!important;font-size:10.5px!important;line-height:1.3!important;color:#8a8d94!important;font-weight:400!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.app-view[data-app="messages"] .chat-line.mine .sms-translation{color:#8b9aaa!important;text-align:right!important;align-self:flex-end!important}
+.app-view[data-app="messages"] .chat-line.theirs .sms-translation{color:#92949a!important;text-align:left!important;align-self:flex-start!important}
+/* Reference-style connected call screen: status and number above, six controls and red hang-up below. */
+.phone-call-overlay{background:linear-gradient(180deg,#65676c 0%,#4a4c51 55%,#34363b 100%)!important;padding:calc(11vh + env(safe-area-inset-top)) 28px calc(7vh + env(safe-area-inset-bottom))!important;justify-content:space-between!important;box-sizing:border-box!important}
+.phone-call-top{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;margin-top:2vh}
+.phone-call-top .phone-call-status{font-size:15px!important;color:#e4e4e7!important;margin:0!important;font-weight:400!important}
+.phone-call-top>strong{font-size:29px!important;font-weight:500!important;letter-spacing:.01em;color:#fff!important;margin-top:13px}
+.phone-call-top>span{font-size:16px!important;color:#dedee2!important;letter-spacing:.03em}
+.phone-call-controls{width:min(100%,340px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;margin:auto 0 30px}
+.phone-call-control{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:50%;width:66px;height:66px;justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}
+.phone-call-control .call-control-icon{font-size:23px;line-height:1.1;font-weight:400}
+.phone-call-control small{position:absolute;top:72px;left:50%;transform:translateX(-50%);font-size:11px;color:#f2f2f4;white-space:nowrap}
+.phone-call-control.is-active{background:#fff;color:#444}
+.phone-call-overlay .phone-hangup{width:72px!important;height:72px!important;flex:0 0 72px!important;background:#ff3038!important;box-shadow:0 4px 16px #0003!important;margin:14px auto 0!important}
+@media(max-height:680px){.phone-call-overlay{padding-top:8vh!important;padding-bottom:5vh!important}.phone-call-controls{gap:18px 14px;margin-bottom:22px}.phone-call-control{width:58px;height:58px}.phone-call-control small{top:63px}}
