@@ -107,7 +107,7 @@ for(let n=1;n<=11;n++){
   saved.photos.push({data:path,createdAt:Date.now()-((11-n)*86400000),repositoryPhoto:true});
  }
 }
-const repositoryPhotoDates={1:[2026,10,27],2:[2026,10,27],3:[2026,10,27],4:[2026,10,27],5:[2026,10,8],6:[2026,10,8],7:[2026,10,8],8:[2026,10,8],9:[2026,9,29],10:[2026,9,29],11:[2026,9,29]};
+const repositoryPhotoDates={1:[2026,10,27],2:[2026,10,27],3:[2026,10,27],4:[2026,10,27],5:[2026,10,8],6:[2026,10,8],7:[2026,10,8],8:[2026,10,8],9:[2026,9,29],10:[2026,9,29],11:[2026,9,18]};
 saved.photos.forEach(p=>{const match=typeof p.data==='string'&&p.data.match(/^photos\/(\d+)\.jpg$/);if(match){const parts=repositoryPhotoDates[Number(match[1])];if(parts)p.createdAt=new Date(parts[0],parts[1],parts[2],15,30).getTime();}else if(!p.createdAt)p.createdAt=Date.now();});
 persist();
 
