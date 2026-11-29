@@ -1698,3 +1698,12 @@ body { min-height: 100vh; min-height: 100dvh; }
 .kakaotalk .kakao-own-profile>span b{font-size:16px;font-weight:600;color:#222;}
 .kakaotalk .kakao-own-profile>span small{font-size:12px;color:#999;}
 .kakaotalk .kakao-own-profile>i{font-style:normal;color:#aaa;font-size:20px;}
+
+
+/* Keep WeChat and KakaoTalk own-account photos inside the avatar tile. */
+.wechat .social-me-avatar.has-photo,
+.kakaotalk .social-me-avatar.has-photo{position:relative;display:block;flex:0 0 58px;width:58px;height:58px;min-width:58px;max-width:58px;overflow:hidden;padding:0;border-radius:13px;isolation:isolate;}
+.wechat .social-me-avatar.has-photo img,
+.kakaotalk .social-me-avatar.has-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;object-position:center;border-radius:inherit;}
+.wechat .social-me-avatar.has-photo i,
+.kakaotalk .social-me-avatar.has-photo i{display:none;}
