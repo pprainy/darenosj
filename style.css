@@ -1685,3 +1685,8 @@ body { min-height: 100vh; min-height: 100dvh; }
 .wechat .social-tabbar button.active{color:#07c160;}
 .wechat .social-tabbar button.active span svg{stroke-width:1.9;}
 .wechat .social-tabbar button small{font-size:10px;line-height:13px;font-weight:500;}
+
+
+/* WeChat Discover and Me pages: replace feature glyphs with crisp SVG line icons. */
+.wechat .social-feature-list>button>span{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;color:#555;font-size:0;}
+.wechat .social-feature-list>button>span svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
