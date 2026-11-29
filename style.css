@@ -1719,3 +1719,37 @@ body { min-height: 100vh; min-height: 100dvh; }
 .photo-day-heading{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 9px;font-size:16px;font-weight:700;color:#1c1c1e}
 .photo-day-heading small{font-size:11px;font-weight:500;color:#8e8e93}
 .photo-grid{gap:3px}
+
+
+/* Reference-led finishing pass: native iOS call screen, Xiaohongshu and Instagram spacing. */
+.phone-call-overlay{background:linear-gradient(180deg,#64666b 0%,#414348 100%);padding:15vh 24px 8vh;justify-content:space-between}
+.phone-call-info{margin-top:2vh;gap:9px}
+.phone-call-info>strong{font-size:30px;font-weight:600;letter-spacing:.02em}
+.phone-call-status{font-size:16px;color:#e1e1e5}
+.phone-call-overlay .phone-hangup{width:104px;height:104px;background:#ff1b22;box-shadow:none}
+.sim-app.xiaohongshu{background:#fff;color:#222}
+.xiaohongshu .xhs-scroll{background:#fff}
+.xiaohongshu .xhs-topbar{padding:12px 15px 10px;font-size:17px;font-weight:600}
+.xiaohongshu .xhs-tabs{position:sticky;top:0;z-index:5;background:#fff;white-space:nowrap;overflow-x:auto;scrollbar-width:none;padding:5px 10px 9px}
+.xiaohongshu .xhs-tabs button{font-size:13px;padding:5px 7px}
+.xiaohongshu .xhs-tabs button.active{color:#222;position:relative}
+.xiaohongshu .xhs-tabs button.active:after{content:"";position:absolute;left:30%;right:30%;bottom:-5px;height:3px;border-radius:3px;background:#ff2442}
+.xiaohongshu .xhs-masonry{column-gap:7px;padding:0 7px}
+.xiaohongshu .xhs-card{border:0;border-radius:8px;margin-bottom:8px}
+.xiaohongshu .xhs-card>img{max-height:285px;min-height:130px}
+.xiaohongshu .xhs-card-text{padding:8px 9px 10px}
+.xiaohongshu .xhs-card-text>b{font-size:13px;margin:1px 0 6px}
+.xiaohongshu .xhs-card-text p{display:none}
+.xiaohongshu .xhs-card-author{font-size:10px}
+.xiaohongshu .xhs-bottom{position:absolute;left:0;right:0;bottom:0;margin:0;padding:9px 4px max(10px,env(safe-area-inset-bottom));border-top:1px solid #eee}
+.sim-app.instagram{background:#fff;color:#111}
+.instagram .ig-post{padding:10px 0 15px;border-bottom:1px solid #eee}
+.instagram .ig-post-head{padding:0 12px 9px;gap:9px}
+.instagram .ig-post-head div{font-size:13px}
+.instagram .ig-post-head small{font-size:11px}
+.instagram .ig-post-image,.instagram .ig-post-carousel{border-radius:0;max-height:none;aspect-ratio:1/1}
+.instagram .ig-post-carousel img{max-height:none;aspect-ratio:1/1}
+.instagram .ig-post-actions{padding:8px 12px 4px}
+.instagram .ig-likes,.instagram .ig-caption{margin-left:12px;margin-right:12px}
+.instagram .ig-profile{padding:8px 14px}
+.instagram .ig-profile-heading{font-size:18px}
