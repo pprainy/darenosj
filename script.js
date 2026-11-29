@@ -69,7 +69,11 @@ const socialAssetGroups={
 };
 const socialPeople={hanjin_z:'hanjin',shinyu:'申惟哥哥',dohoon:'道勋哥',youngjae:'英宰哥',jihoon:'志薰🪼',kyungmin:'炅潣'};
 function seedUploadedSocialFeeds(){
- if(saved.uploadedSocialFeedVersion===2)return;
+ if(saved.uploadedSocialFeedVersion===3)return;
+ if(saved.uploadedSocialFeedVersion===2){
+  ['instagram','x'].forEach(network=>{const key='posts_'+network,rows=saved[key]||[];rows.filter(p=>p?.assetPost).forEach((p,i)=>{p.createdAt=Date.now()-(i*86400000+Math.floor(Math.random()*8*3600000));});rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));});
+  saved.uploadedSocialFeedVersion=3;persist();return;
+ }
  const oldIg=(saved.posts_instagram||[]).filter(p=>p?.image&&/^data:/.test(p.image));
  const oldX=(saved.posts_x||[]).filter(p=>p?.image&&/^data:/.test(p.image));
  const make=(network)=>{
@@ -86,12 +90,12 @@ function seedUploadedSocialFeeds(){
   while(users.some(user=>buckets[user].length)){
    users.forEach(user=>{if(buckets[user].length)rows.push(buckets[user].shift());});
   }
-  rows.forEach((p,i)=>{p.createdAt=Date.now()-(i*3600000+Math.floor(Math.random()*3300000));});
+  rows.forEach((p,i)=>{p.createdAt=Date.now()-(i*86400000+Math.floor(Math.random()*8*3600000));});
   return rows.sort((a,b)=>b.createdAt-a.createdAt);
  };
  saved.posts_instagram=[...make('instagram'),...oldIg].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  saved.posts_x=[...make('x'),...oldX].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
- saved.uploadedSocialFeedVersion=2;
+ saved.uploadedSocialFeedVersion=3;
  persist();
 }
 seedUploadedSocialFeeds();
@@ -103,7 +107,7 @@ for(let n=1;n<=11;n++){
   saved.photos.push({data:path,createdAt:Date.now()-((11-n)*86400000),repositoryPhoto:true});
  }
 }
-saved.photos.forEach((p,i)=>{const match=typeof p.data==='string'&&p.data.match(/^photos\/(\d+)\.jpg$/);if(match)p.createdAt=Date.now()-Math.floor((11-Number(match[1]))/3)*86400000;else if(!p.createdAt)p.createdAt=Date.now();});
+saved.photos.forEach((p,i)=>{const match=typeof p.data==='string'&&p.data.match(/^photos\/(\d+)\.jpg$/);if(match)p.createdAt=Date.now()-Math.floor((Number(match[1])-1)/4)*86400000;else if(!p.createdAt)p.createdAt=Date.now();});
 persist();
 
  // Add requested calendar events once, without duplicating them on later launches.
