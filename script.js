@@ -108,7 +108,7 @@ for(let n=1;n<=11;n++){
   saved.photos.push({data:path,createdAt:Date.now()-((11-n)*86400000),repositoryPhoto:true});
  }
 }
-const repositoryPhotoDates={1:[2026,10,27],2:[2026,10,27],3:[2026,10,27],4:[2026,10,27],5:[2026,10,8],6:[2026,10,8],7:[2026,10,8],8:[2026,10,30],9:[2026,9,29],10:[2026,9,29],11:[2026,9,18]};
+const repositoryPhotoDates={1:[2026,10,27],2:[2026,10,27],3:[2026,10,27],4:[2026,10,27],5:[2026,10,8],6:[2026,10,8],7:[2026,10,8],8:[2026,11,1],9:[2026,9,29],10:[2026,9,29],11:[2026,9,18]};
 saved.photos.forEach(p=>{const match=typeof p.data==='string'&&p.data.match(/^photos\/(\d+)\.jpg$/);if(match){const parts=repositoryPhotoDates[Number(match[1])];if(parts)p.createdAt=new Date(parts[0],parts[1],parts[2],15,30).getTime();}else if(!p.createdAt)p.createdAt=Date.now();});
 persist();
 
@@ -655,7 +655,7 @@ function editorNote(index=null){
  '<input id="noteTitle" class="notes-title-input" value="'+esc(n.title)+'" placeholder="标题" aria-label="标题">'+
  '<textarea id="noteBody" class="notes-body-input" placeholder="开始输入..." aria-label="备忘录内容">'+esc(n.body)+'</textarea>'+ '<div class="notes-attachments" id="notesAttachments">'+noteDraftAttachments.map((src,i)=>'<div class="notes-attachment"><img src="'+src+'" alt="备忘录附件"><button type="button" data-action="remove-note-attachment" data-index="'+i+'" aria-label="移除附件">×</button></div>').join('')+'</div>'+
  '<input type="file" id="noteAttachmentInput" accept="image/*" hidden><input type="hidden" id="noteIndex" value="'+(index===null?'':index)+'">'+
- '<div class="notes-edit-toolbar"><button type="button" data-action="note-attach" aria-label="添加照片" title="添加照片"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button>'+(index===null?'':'<button type="button" data-action="delete-note" class="notes-delete" aria-label="删除备忘录"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button>')+'</div></div>';
+ '<div class="notes-edit-toolbar"><button type="button" class="notes-tool-inactive" disabled aria-label="文字格式" title="文字格式"><svg viewBox="0 0 24 24"><path d="M4 6h16M12 6v13M8 19h8M7 10h10"/></svg></button><button type="button" class="notes-tool-inactive" disabled aria-label="清单" title="清单"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.2 1.2L6.5 5M3 12l1.2 1.2L6.5 11M3 18l1.2 1.2L6.5 17"/></svg></button><button type="button" class="notes-tool-inactive" disabled aria-label="表格" title="表格"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M9 4v16M15 4v16"/></svg></button><button type="button" class="notes-tool-inactive" disabled aria-label="分隔线" title="分隔线"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><button type="button" data-action="note-attach" aria-label="添加照片" title="添加照片"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button>'+(index===null?'':'<button type="button" data-action="delete-note" class="notes-delete" aria-label="删除备忘录"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button>')+'</div></div>';
 }
 function saveCurrentNote(showToast=true){
  const title=$('#noteTitle')?.value.trim()||'',body=$('#noteBody')?.value.trim()||'',v=$('#noteIndex')?.value;
