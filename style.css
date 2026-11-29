@@ -961,12 +961,35 @@ body { min-height: 100vh; min-height: 100dvh; }
 
 /* Realistic Notes, Calendar and Voice Memos app surfaces */
 .sim-app.notes,.sim-app.calendar,.sim-app.voice{position:relative;min-height:100%;padding:18px 14px 76px;background:#f2f2f7;color:#1c1c1e}
-.notes-topline{display:flex;justify-content:space-between;align-items:center;margin:4px 3px 12px;color:#8a8a8e;font-size:13px}.notes-topline strong{font-size:14px;font-weight:600;color:#8a8a8e}
-.notes-search{height:38px;border-radius:10px;background:#e3e3e8;display:flex;align-items:center;gap:8px;padding:0 10px;color:#8e8e93}.notes-search input{border:0;outline:0;background:transparent;flex:1;min-width:0;font-size:15px;color:#1c1c1e;user-select:text}
-.notes-section-title{font-size:26px;font-weight:750;letter-spacing:-.5px;margin:17px 2px 12px}.notes-list{background:#fff;border-radius:12px;overflow:hidden}
-.notes-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;border:0;border-bottom:1px solid #eeeef0;background:#fff;text-align:left;color:#1c1c1e}.notes-row:last-child{border:0}.notes-folder-icon{font-size:25px}.notes-row-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.notes-row-copy b{font-size:16px}.notes-row-copy small{font-size:13px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.notes-row-copy time{font-size:11px;color:#a1a1a6}.notes-chevron{color:#c7c7cc;font-size:22px}
-.notes-compose{position:absolute;right:20px;bottom:24px;width:48px;height:48px;border:0;border-radius:50%;background:#ffcc00;color:#1c1c1e;font-size:30px;box-shadow:0 3px 10px #0002}
-.notes-editor{padding:16px}.notes-title-input,.notes-body-input{display:block;width:100%;border:0;outline:0;background:transparent;color:#1c1c1e;user-select:text}.notes-title-input{font-size:23px;font-weight:700;margin:4px 0 14px}.notes-body-input{font:16px/1.55 -apple-system,BlinkMacSystemFont,sans-serif;resize:vertical;min-height:170px}.notes-editor-actions{display:flex;justify-content:flex-end;gap:8px}
+/* Notes: cleaner iOS-style list, lightweight SVG controls and a focused editor. */
+.notes-topline{display:flex;justify-content:space-between;align-items:center;margin:5px 3px 13px;color:#8a8a8e;font-size:12px}
+.notes-account{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#8a8a8e}
+.notes-account svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.notes-search{height:40px;border-radius:11px;background:#e8e8ed;display:flex;align-items:center;gap:8px;padding:0 11px;color:#8e8e93}
+.notes-search svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.notes-search input{border:0;outline:0;background:transparent;flex:1;min-width:0;font-size:15px;color:#1c1c1e;user-select:text}
+.notes-section-title{font-size:27px;font-weight:750;letter-spacing:-.6px;margin:20px 2px 12px}
+.notes-list{background:#fff;border-radius:13px;overflow:hidden;box-shadow:0 1px 2px #00000008}
+.notes-row{display:flex;align-items:center;gap:12px;width:100%;min-height:79px;padding:12px 13px;border:0;border-bottom:1px solid #eeeef0;background:#fff;text-align:left;color:#1c1c1e}
+.notes-row:last-child{border:0}
+.notes-row-icon{width:34px;height:40px;display:grid;place-items:center;flex:0 0 34px;color:#d1a900}
+.notes-row-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.notes-row-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.notes-row-copy b{font-size:15px;font-weight:650;line-height:1.25}
+.notes-row-copy small{font-size:12px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notes-row-copy time{font-size:11px;color:#a1a1a6}
+.notes-chevron{color:#c7c7cc;font-size:22px}
+.notes-compose{position:absolute;right:20px;bottom:24px;width:48px;height:48px;border:0;border-radius:50%;background:#ffcc00;color:#1c1c1e;display:grid;place-items:center;box-shadow:0 3px 10px #0002}
+.notes-compose svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.notes-editor{padding:15px 16px 13px;margin:0 0 13px;background:#fff;border:1px solid #ececf0;border-radius:13px;box-shadow:0 2px 8px #00000008}
+.notes-editor-heading{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #f0f0f2;color:#8e8e93;font-size:12px}
+.notes-editor-heading span:first-child{font-size:14px;font-weight:650;color:#48484a}
+.notes-title-input,.notes-body-input{display:block;width:100%;border:0;outline:0;background:transparent;color:#1c1c1e;user-select:text}
+.notes-title-input{font-size:22px;font-weight:700;margin:12px 0 10px}
+.notes-body-input{font:15px/1.65 -apple-system,BlinkMacSystemFont,sans-serif;resize:vertical;min-height:150px}
+.notes-editor-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:10px;border-top:1px solid #f0f0f2}
+.notes-row:active{background:#f7f7f9}
+@media(max-width:380px){.notes-row{gap:9px;padding:11px}.notes-row-copy b{font-size:14px}.notes-compose{right:16px;bottom:18px}}
 .calendar-monthbar{display:flex;align-items:center;gap:13px;margin:8px 2px 16px}.calendar-monthbar>strong{font-size:22px;flex:1}.calendar-monthbar>button{border:0;background:transparent;color:#007aff;font-size:27px;padding:2px 7px}.calendar-monthbar .calendar-today{font-size:13px;font-weight:600;border:1px solid #d1d1d6;border-radius:8px;padding:6px 9px}
 .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#fff;border-radius:16px;padding:9px 5px 12px;box-shadow:0 1px 3px #00000008}.calendar-weekday{text-align:center;color:#8e8e93;font-size:12px;padding:7px 0 10px}.calendar-day,.calendar-empty-day{height:42px;position:relative;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#1c1c1e;font-size:14px}.calendar-day.today{color:#ff3b30;font-weight:700}.calendar-day.selected{background:#007aff;color:white;border-radius:50%;width:36px;height:36px;justify-self:center;align-self:center}.calendar-day i{position:absolute;bottom:2px;width:4px;height:4px;background:#ff3b30;border-radius:50%}.calendar-day.selected i{background:#fff}
 .calendar-agenda-head{display:flex;align-items:center;justify-content:space-between;margin:23px 3px 12px}.calendar-agenda-head small{font-size:12px;color:#8e8e93}.calendar-agenda-head h3{font-size:23px;margin-top:3px}.calendar-agenda-head>button{width:34px;height:34px;border:0;border-radius:50%;background:#007aff;color:#fff;font-size:24px}
