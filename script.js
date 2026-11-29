@@ -644,14 +644,16 @@ if(name==='browser'){
 }
 function openPhotoViewer(src,index=0){let viewer=$('#photoViewer');if(!viewer){viewer=document.createElement('div');viewer.id='photoViewer';viewer.className='photo-viewer';viewer.innerHTML='<button class="photo-viewer-close" aria-label="返回">‹</button><span class="photo-viewer-index"></span><img alt="照片大图">';$('.phone-frame').appendChild(viewer);viewer.addEventListener('click',e=>{if(e.target===viewer||e.target.closest('.photo-viewer-close'))viewer.classList.remove('open')})}viewer.querySelector('img').src=src;viewer.querySelector('.photo-viewer-index').textContent=String(index+1);viewer.classList.add('open')}
 function contactRow(p,i){return `<div class="sim-list-row">${avatarMarkup(p.name)}<span><b>${esc(p.name)}</b><small>${esc(p.phone)}</small><small>${esc(p.note||'')}</small></span></div>`}
+let noteDraftAttachments=[];
 function editorNote(index=null){
- const n=index===null?{title:'',body:''}:saved.notes[index];
+ const n=index===null?{title:'',body:'',attachments:[]}:saved.notes[index];
+ noteDraftAttachments=Array.isArray(n.attachments)?[...n.attachments]:[];
  appView.classList.add('notes-editing');
  appContent.innerHTML='<div class="sim-app notes notes-full-editor">'+
  '<div class="notes-editor-nav"><button type="button" data-action="notes-back" aria-label="返回备忘录列表"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg><span>备忘录</span></button><span class="notes-icloud">iCloud</span><button type="button" data-action="save-note" class="notes-done">完成</button></div>'+
  '<div class="notes-editor-meta">'+(index===null?'新建备忘录':esc(n.date||'最近编辑'))+'</div>'+
  '<input id="noteTitle" class="notes-title-input" value="'+esc(n.title)+'" placeholder="标题" aria-label="标题">'+
- '<textarea id="noteBody" class="notes-body-input" placeholder="开始输入..." aria-label="备忘录内容">'+esc(n.body)+'</textarea>'+
+ '<textarea id="noteBody" class="notes-body-input" placeholder="开始输入..." aria-label="备忘录内容">'+esc(n.body)+'</textarea>'+ '<div class="notes-attachments" id="notesAttachments">'+noteDraftAttachments.map((src,i)=>'<div class="notes-attachment"><img src="'+src+'" alt="备忘录附件"><button type="button" data-action="remove-note-attachment" data-index="'+i+'" aria-label="移除附件">×</button></div>').join('')+'</div>'+
  '<input type="file" id="noteAttachmentInput" accept="image/*" hidden><div class="notes-format-panel" id="notesFormatPanel" hidden><button type="button" data-action="note-format" data-format="title">标题</button><button type="button" data-action="note-format" data-format="heading">标题 2</button><button type="button" data-action="note-format" data-format="bold">粗体</button><button type="button" data-action="note-format" data-format="italic">斜体</button><button type="button" data-action="note-format" data-format="bullet">项目符号</button></div><input type="hidden" id="noteIndex" value="'+(index===null?'':index)+'">'+
  '<div class="notes-edit-toolbar"><button type="button" data-action="note-format-toggle" aria-label="文字格式" title="文字格式"><svg viewBox="0 0 24 24"><path d="M4 6h16M12 6v13M8 19h8"/></svg></button><button type="button" data-action="note-checklist" aria-label="插入清单" title="清单"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="6" rx="1"/><path d="m4.5 7 1.4 1.4L9 5M12 7h9M3 14h6v6H3zM12 17h9"/></svg></button><button type="button" data-action="note-table" aria-label="插入表格" title="表格"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></button><button type="button" data-action="note-attach" aria-label="添加照片" title="添加照片"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button type="button" data-action="note-divider" aria-label="插入分隔线" title="分隔线"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>'+(index===null?'':'<button type="button" data-action="delete-note" class="notes-delete" aria-label="删除备忘录"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button>')+'</div></div>';
 }
@@ -659,7 +661,7 @@ function saveCurrentNote(showToast=true){
  const title=$('#noteTitle')?.value.trim()||'',body=$('#noteBody')?.value.trim()||'',v=$('#noteIndex')?.value;
  if(!title&&!body){if(showToast)toast('先写一点内容吧');return false}
  saved.notes=saved.notes||[];
- const item={title:title||body.split('\n')[0].slice(0,30)||'新备忘录',body,date:new Date().toLocaleString()};
+ const item={title:title||body.split('\n')[0].slice(0,30)||'新备忘录',body,attachments:[...noteDraftAttachments],date:new Date().toLocaleString()};
  if(v===''||v==null)saved.notes.unshift(item);else saved.notes[Number(v)]=item;
  persist();if(showToast)toast('备忘录已保存');return true;
 }
@@ -744,6 +746,7 @@ appContent.addEventListener('click',async e=>{
   if(act==='note-format'){const body=$('#noteBody'),format=e.target.closest('[data-format]')?.dataset.format;if(!body)return;const a=body.selectionStart,b=body.selectionEnd,selected=body.value.slice(a,b)||'';let insert=selected;if(format==='title')insert='\n'+(selected||'标题')+'\n';else if(format==='heading')insert='\n'+(selected||'小标题')+'\n';else if(format==='bold')insert='**'+(selected||'文字')+'**';else if(format==='italic')insert='_'+(selected||'文字')+'_';else if(format==='bullet')insert=(selected?selected.split('\n'):['']).map(line=>'• '+line).join('\n');body.setRangeText(insert,a,b,'end');body.focus();$('#notesFormatPanel').hidden=true;return}
   if(act==='note-table'){const body=$('#noteBody');if(body){body.setRangeText('\n项目 | 内容\n-----|-----\n     |     \n     |     \n',body.selectionStart,body.selectionEnd,'end');body.focus()}return}
   if(act==='note-attach'){$('#noteAttachmentInput')?.click();return}
+  if(act==='remove-note-attachment'){const i=Number(e.target.closest('[data-index]')?.dataset.index);noteDraftAttachments.splice(i,1);const box=$('#notesAttachments');if(box)box.innerHTML=noteDraftAttachments.map((src,j)=>'<div class="notes-attachment"><img src="'+src+'" alt="备忘录附件"><button type="button" data-action="remove-note-attachment" data-index="'+j+'" aria-label="移除附件">×</button></div>').join('');return}
   if(act==='note-checklist'){const body=$('#noteBody');if(body){const a=body.selectionStart,b=body.selectionEnd,selected=body.value.slice(a,b)||'';body.setRangeText(selected?selected.split('\n').map(line=>'- [ ] '+line).join('\n'):'- [ ] ',a,b,'end');body.focus()}return}
   if(act==='note-divider'){const body=$('#noteBody');if(body){body.setRangeText('\n────────\n',body.selectionStart,body.selectionEnd,'end');body.focus()}return}
   if(act==='delete-note'){const v=$('#noteIndex')?.value;if(v!==''&&v!=null){saved.notes.splice(Number(v),1);persist();renderApp('notes');toast('备忘录已删除')}return}
@@ -807,7 +810,7 @@ appContent.addEventListener('change',e=>{
  if(e.target.matches('[data-setting]')){saved.settings=saved.settings||{};saved.settings[e.target.dataset.setting]=e.target.checked;persist();document.body.classList.toggle('sim-dark',!!saved.settings.dark);toast('设置已保存')}
  if(e.target.id==='cameraUpload'){const files=[...e.target.files];files.forEach(file=>{const reader=new FileReader();reader.onload=()=>{$('#cameraPreview').innerHTML=`<img class="camera-result" src="${reader.result}" alt="拍摄预览"><span class="camera-preview-label">已拍摄并保存</span>`;saved.photos=saved.photos||[];saved.photos.unshift({data:reader.result,createdAt:Date.now()});persist();toast('照片已保存到相册')};reader.readAsDataURL(file)})}
 });
-appContent.addEventListener('change',e=>{if(e.target.id==='noteAttachmentInput'){const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('请选择图片');return}if(file.size>5*1024*1024){toast('图片请控制在 5MB 以内');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{const body=$('#noteBody');if(body){const marker='\n[图片附件：'+file.name+']\n';body.setRangeText(marker,body.selectionStart,body.selectionEnd,'end');body.focus();}};reader.readAsDataURL(file);}});
+appContent.addEventListener('change',e=>{if(e.target.id==='noteAttachmentInput'){const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('请选择图片');return}if(file.size>5*1024*1024){toast('图片请控制在 5MB 以内');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{noteDraftAttachments.push(reader.result);const box=$('#notesAttachments');if(box)box.innerHTML=noteDraftAttachments.map((src,i)=>'<div class="notes-attachment"><img src="'+src+'" alt="备忘录附件"><button type="button" data-action="remove-note-attachment" data-index="'+i+'" aria-label="移除附件">×</button></div>').join('');};reader.readAsDataURL(file);}});
 appContent.addEventListener('submit',e=>{
  if(e.target&&e.target.id==='xhsSearchForm'){
   e.preventDefault();const q=($('#xhsSearchInput')?.value||'').trim();if(!q){toast('请输入搜索内容');return}
