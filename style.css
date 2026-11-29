@@ -1852,3 +1852,11 @@ body { min-height: 100vh; min-height: 100dvh; }
 .phone-call-control .call-control-icon svg{display:block;width:25px;height:25px;overflow:visible}
 .phone-call-overlay .phone-hangup{display:flex!important;align-items:center!important;justify-content:center!important;color:#fff!important}
 .phone-call-overlay .phone-hangup svg{display:block;width:30px;height:30px;transform:rotate(135deg)}
+
+/* Arrange the five call actions around the red hang-up key, matching the supplied call-screen composition. */
+.phone-call-controls{width:min(100%,300px)!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto auto!important;gap:30px 14px!important;margin:auto 0 22px!important;align-items:center!important;justify-items:center!important}
+.phone-call-control{grid-column:auto!important;width:64px!important;height:64px!important}
+.phone-call-control:nth-child(4){grid-column:1!important;grid-row:2!important}
+.phone-call-control:nth-child(5){grid-column:3!important;grid-row:2!important}
+.phone-call-overlay .phone-hangup{grid-column:2!important;grid-row:2!important;width:72px!important;height:72px!important;flex:0 0 72px!important;margin:0!important;transform:none!important}
+.phone-call-overlay .phone-hangup svg{width:30px!important;height:30px!important;transform:none!important}
