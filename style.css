@@ -1775,3 +1775,27 @@ body { min-height: 100vh; min-height: 100dvh; }
 .app-view[data-app="messages"] .chat-attach{width:34px;height:34px;border-radius:50%;background:#e5e5ea;color:#8e8e93;font-size:25px}
 .app-view[data-app="messages"] .chat-compose input{height:42px;border:1px solid #d4d4d9;border-radius:22px;background:#fff;padding:0 15px;font-size:15px}
 .app-view[data-app="messages"] .chat-compose button[data-action="send-chat"]{background:#0789e8;color:#fff;border-radius:18px;padding:0 12px}
+
+/* Correct the Messages contact avatar: use the actual image/text avatar, not a pseudo placeholder. */
+.app-view[data-app="messages"] .chat-nav-person .contact-avatar{display:grid!important;visibility:visible}
+.app-view[data-app="messages"] .chat-nav-person:before{content:none!important;display:none!important}
+.app-view[data-app="messages"] .chat-nav-person .contact-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+/* Center initials in call avatars even when there is no uploaded photo. */
+.phone-call-avatar{width:104px;height:104px;display:grid;place-items:center;margin:0 auto}
+.phone-call-photo{width:104px!important;height:104px!important;min-width:104px!important;flex:0 0 104px!important;display:grid!important;place-items:center!important;text-align:center!important;line-height:1!important;box-sizing:border-box;padding:0!important;overflow:hidden}
+.phone-call-photo:not(.has-photo){font-size:34px;font-weight:500;letter-spacing:0}
+.phone-call-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+/* Xiaohongshu home header follows the supplied three-tab reference. */
+.xhs-home-head{height:48px;display:grid;grid-template-columns:42px 1fr 42px;align-items:center;padding:0 12px;background:#fff}
+.xhs-menu-button,.xhs-search-button{border:0;background:transparent;color:#222;display:grid;place-items:center;width:34px;height:36px;font-size:22px}
+.xhs-main-tabs{height:100%;display:flex;align-items:center;justify-content:center;gap:27px}
+.xhs-main-tabs button{position:relative;border:0;background:transparent;color:#999;font-size:16px;padding:0 0 4px;font-weight:500}
+.xhs-main-tabs button.active{color:#222;font-weight:700}
+.xhs-main-tabs button.active:after{content:"";position:absolute;left:25%;right:25%;bottom:-5px;height:3px;border-radius:3px;background:#ff2442}
+.xhs-search-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sim-app.xiaohongshu .xhs-home-head+.xhs-tabs{border:0;gap:18px;padding:4px 14px 10px;min-height:36px}
+.sim-app.xiaohongshu .xhs-home-head+.xhs-tabs button{font-size:14px;color:#777}
+.sim-app.xiaohongshu .xhs-home-head+.xhs-tabs button.active{color:#222;border:0}
+.sim-app.xiaohongshu .xhs-home-head+.xhs-tabs button.active:after{display:none}
+.xhs-mall-categories button i{font-style:normal;width:44px;height:44px;border-radius:50%;background:#f6f6f6;display:grid;place-items:center}
+.xhs-mall-categories button i svg{width:23px;height:23px;fill:none;stroke:#333;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
