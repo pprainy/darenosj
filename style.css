@@ -1896,3 +1896,20 @@ body { min-height: 100vh; min-height: 100dvh; }
 .browser-privacy>span .ui-icon{width:25px;height:25px;stroke:currentColor}
 .browser-bottom span{display:grid;place-items:center}
 .browser-bottom span .ui-icon{width:20px;height:20px;stroke:currentColor;stroke-width:1.8}
+
+/* iOS Notes full-screen editor */
+.app-view.notes-editing .app-header{display:none!important}
+.app-view.notes-editing .app-content{padding:0!important}
+.notes-full-editor{position:relative;display:flex;flex-direction:column;min-height:100%;height:100%;padding:calc(env(safe-area-inset-top) + 8px) 20px calc(env(safe-area-inset-bottom) + 64px)!important;background:#fff!important;box-sizing:border-box}
+.notes-editor-nav{height:42px;display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;color:#d39b00}
+.notes-editor-nav button{display:flex;align-items:center;gap:2px;border:0;background:transparent;color:#d39b00;padding:5px 0;font-size:16px}
+.notes-editor-nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.notes-editor-nav .notes-done{font-weight:650;color:#b88700}
+.notes-icloud{font-size:12px;color:#a1a1a6}
+.notes-editor-meta{font-size:11px;color:#a1a1a6;text-align:center;margin:7px 0 24px}
+.notes-full-editor .notes-title-input{font-size:29px;line-height:1.2;font-weight:750;margin:0 0 15px;padding:0}
+.notes-full-editor .notes-body-input{flex:1;min-height:180px;resize:none;font:16px/1.65 -apple-system,BlinkMacSystemFont,sans-serif;padding:0;margin:0;white-space:pre-wrap}
+.notes-edit-toolbar{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 8px);left:16px;right:16px;height:46px;display:flex;align-items:center;gap:22px;padding:0 12px;border-radius:14px;background:#f3f3f5}
+.notes-edit-toolbar button{display:grid;place-items:center;width:32px;height:36px;border:0;background:transparent;color:#55565b}
+.notes-edit-toolbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.notes-edit-toolbar .notes-delete{margin-left:auto;color:#e05252}
