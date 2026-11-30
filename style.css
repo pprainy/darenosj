@@ -2119,3 +2119,9 @@ body { min-height: 100vh; min-height: 100dvh; }
 .sim-app.mail{display:flex!important;flex-direction:column!important;min-height:100%!important;padding-bottom:0!important}
 .sim-app.mail .mail-list{flex:1 0 auto}
 .sim-app.mail .mail-bottom{position:sticky!important;bottom:0!important;flex:0 0 auto!important;width:calc(100% + 28px)!important;margin:auto -14px 0!important;padding:11px 4px max(13px,env(safe-area-inset-bottom))!important;z-index:5}
+
+
+/* Incoming KakaoTalk screen has only Answer and Decline: restore clear separation. */
+.kakao-voice-call-overlay.kakao-incoming-call .kakao-call-controls.incoming-controls{justify-content:center!important;gap:76px!important}
+.kakao-voice-call-overlay.kakao-incoming-call .incoming-controls>.kakao-call-answer,
+.kakao-voice-call-overlay.kakao-incoming-call .incoming-controls>.kakao-call-decline{flex:0 0 68px!important}
