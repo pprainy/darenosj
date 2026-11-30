@@ -2062,3 +2062,10 @@ body { min-height: 100vh; min-height: 100dvh; }
 .kakao-call-connected .kakao-call-controls>[data-action="kakao-call-toggle-speaker"]{order:3!important}
 .kakao-call-connected .kakao-call-controls>.kakao-call-tool{flex:0 0 66px!important}
 .kakao-call-connected .kakao-call-controls>.kakao-call-decline{flex:0 0 68px!important}
+
+
+/* Cache-busted KakaoTalk connected-call control order: mute, hang up, speaker. */
+.kakao-voice-call-overlay.kakao-call-connected .kakao-call-controls{display:flex!important;justify-content:center!important;align-items:center!important;gap:22px!important}
+.kakao-voice-call-overlay.kakao-call-connected .kakao-call-controls>[data-action="kakao-call-toggle-mute"]{order:1!important}
+.kakao-voice-call-overlay.kakao-call-connected .kakao-call-controls>[data-action="kakao-call-end"]{order:2!important}
+.kakao-voice-call-overlay.kakao-call-connected .kakao-call-controls>[data-action="kakao-call-toggle-speaker"]{order:3!important}
