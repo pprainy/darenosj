@@ -215,7 +215,7 @@ function avatarMarkup(name,cls='contact-avatar'){const file=avatarFiles[name];re
 function platformAvatarMarkup(platform,name,cls='contact-avatar'){const file=avatarFiles[name]||'avatar.jpg',users={'hanjin':'hanjin_z','hanjin_z':'hanjin_z','申惟哥哥':'shinyu','道勋哥':'dohoon','英宰哥':'youngjae','志薰🪼':'jihoon','炅潣':'kyungmin'},user=users[name]||name,ext=platform==='x'&&['youngjae','jihoon','kyungmin'].includes(user)?'png':'jpg',path='social-assets/'+platform+'/avatars/'+user+'/avatar.'+ext;return '<span class="'+cls+' has-photo"><img src="'+path+'" alt="'+esc(name)+'" onerror="this.onerror=null;this.src=&quot;avatars/'+file+'&quot;"><i>'+esc((name||'?').slice(0,1))+'</i></span>';}
 function updateLockKakaoNotification(){const list=saved.kakaotalk||[], item=list.find(x=>x.to==='申惟哥哥')||list[0], thread=Array.isArray(item?.thread)?item.thread:[], latest=[...thread].reverse().find(m=>m&&m.text), sender=item?.to||'KakaoTalk', preview=latest?.type==='voice'?'语音消息':latest?.text||item?.body||'你有一条新消息', messageTime=latest?.date||item?.date||'';const nameEl=$('#lockKakaoSender'),previewEl=$('#lockKakaoPreview'),timeEl=$('#lockKakaoTime');if(nameEl)nameEl.textContent=sender;if(previewEl)previewEl.textContent=preview;if(timeEl)timeEl.textContent=messageTime;const card=$('#lockKakaoNotification');if(card)card.hidden=!item;}
 updateLockKakaoNotification();
-const appNames={messages:'信息',mail:'邮件',notes:'备忘录',camera:'相机',instagram:'Instagram',browser:'浏览器',settings:'设置',x:'X',kakaotalk:'KakaoTalk',wechat:'微信',phone:'电话',xiaohongshu:'小红书',voice:'语音备忘录',photos:'照片',contacts:'通讯录',calendar:'日历'};
+const appNames={messages:'信息',mail:'邮件',notes:'备忘录',camera:'相机',instagram:'Instagram',browser:'浏览器',settings:'设置',x:'X',kakaotalk:'KakaoTalk',wechat:'微信',phone:'电话',xiaohongshu:'小红书',voice:'语音备忘录',photos:'照片',contacts:'通讯录',calendar:'日历',gpt:'GPT'};
 const icons={messages:'💬',mail:'✉️',notes:'📝',camera:'📷',instagram:'📸',browser:'🧭',settings:'⚙️',x:'𝕏',kakaotalk:'🟡',wechat:'🟢',phone:'📞',xiaohongshu:'📕',voice:'🎙️',photos:'🌄',contacts:'👤',calendar:'📅'};
 let currentApp='', currentPasscode='', pendingLockKakaoOpen=false;
 const correctPasscode='1107';
@@ -281,7 +281,7 @@ homeScreen.addEventListener('click',e=>{const item=e.target.closest('.app-item[d
 $('.widget-calendar')?.addEventListener('click',()=>openApp('calendar'));
 function closeApp(){if(document.querySelector('#kakaoVoiceCallOverlay'))finishKakaoVoiceCall();appView.classList.remove('open');appView.removeAttribute('data-app');currentApp='';activeChat=null;}
 $('#backBtn').addEventListener('click',closeApp);
-function openApp(name){if(document.querySelector('#kakaoVoiceCallOverlay'))finishKakaoVoiceCall();currentApp=name;appView.dataset.app=name;appTitle.textContent=appNames[name]||name;renderApp(name);appView.classList.add('open');}
+function openApp(name){if(name==='gpt'){window.open('https://chatgpt.com/','_blank','noopener,noreferrer');return;}if(document.querySelector('#kakaoVoiceCallOverlay'))finishKakaoVoiceCall();currentApp=name;appView.dataset.app=name;appTitle.textContent=appNames[name]||name;renderApp(name);appView.classList.add('open');}
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&appView.classList.contains('open'))closeApp()});
 function actionButton(label,action,cls=''){return `<button class="sim-btn ${cls}" data-action="${action}">${label}</button>`}
 function field(label,id,value='',placeholder=''){return `<label class="sim-field">${label}<input id="${id}" value="${esc(value)}" placeholder="${esc(placeholder)}"></label>`}
