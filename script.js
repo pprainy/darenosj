@@ -416,10 +416,9 @@ function renderApp(name){
   const history=Array.isArray(saved.gptMessages)?saved.gptMessages:[];
   c.innerHTML=`<div class="gpt-app">
    <header class="gpt-topbar"><button class="gpt-menu" type="button" aria-label="菜单">☰</button><div class="gpt-brand"><img src="icons/icon_gpt.svg" alt=""><b>ChatGPT</b></div><span class="gpt-account">hz</span></header>
-   <section class="gpt-chat" id="gptChatMessages">${history.length?history.map(m=>`<article class="gpt-message ${m.role==='user'?'user':'assistant'}"><div class="gpt-avatar">${m.role==='user'?'hz':'✳'}</div><div class="gpt-message-body">${esc(m.text).replace(/\n/g,'<br>')}</div></article>`).join(''):`<div class="gpt-welcome"><img src="icons/icon_gpt.svg" alt=""><h2>有什么可以帮忙的？</h2><p>这是 GPT 的本地界面预览</p><div class="gpt-notice">当前为演示模式，消息会保存在本机，但尚未连接 AI，因此不会生成真实回复。</div></div>`}
+   <section class="gpt-chat" id="gptChatMessages">${history.length?history.map(m=>`<article class="gpt-message ${m.role==='user'?'user':'assistant'}"><div class="gpt-avatar">${m.role==='user'?'hz':'✳'}</div><div class="gpt-message-body">${esc(m.text).replace(/\n/g,'<br>')}</div></article>`).join(''):`<div class="gpt-welcome"><img src="icons/icon_gpt.svg" alt=""><h2>有什么可以帮忙的？</h2></div>`}
    </section>
-   <form class="gpt-composer" id="gptComposer"><textarea id="gptPrompt" rows="1" placeholder="向 GPT 发送消息" aria-label="输入消息"></textarea><button type="submit" aria-label="发送消息">↑</button></form>
-   <div class="gpt-footnote">默认登录用户：hz · 本地演示</div>
+   <form class="gpt-composer" id="gptComposer"><button type="button" class="gpt-add" aria-label="添加附件">＋</button><textarea id="gptPrompt" rows="1" placeholder="向 GPT 发送消息" aria-label="输入消息"></textarea><button type="submit" aria-label="发送消息">↑</button></form>
   </div>`;
   const chat=$('#gptChatMessages');if(chat)chat.scrollTop=chat.scrollHeight;
   return;
