@@ -208,7 +208,8 @@ saved.kakaotalk=kakaoRows.filter(x=>!familyNames.includes(x.to));
 // 搜索历史默认四条；显式清空后不自动补回。
 if(!Array.isArray(saved.xhsSearchHistory))saved.xhsSearchHistory=[];
 if(saved.xhsSearchHistory.length===0&&saved.xhsSearchHistoryCleared!==true){saved.xhsSearchHistory=['哥哥太受欢迎了不开心是正常的吗','韩国打卡地点推荐','礼山','太喜欢哥哥了怎么办'];}
-if(!saved.xhsSearchHistory.includes('寻物口令'))saved.xhsSearchHistory.unshift('寻物口令');
+saved.xhsSearchHistory=saved.xhsSearchHistory.map(q=>q==='寻物口令'?'寻物ai指令':q);
+if(!saved.xhsSearchHistory.includes('寻物ai指令'))saved.xhsSearchHistory.unshift('寻物ai指令');
 saved.xhsSearchHistory=saved.xhsSearchHistory.slice(0,12);
 if(!Array.isArray(saved.browserSearchHistory))saved.browserSearchHistory=[];
 if(!saved.browserSearchHistory.includes('对哥哥起反应是正常的吗'))saved.browserSearchHistory.unshift('对哥哥起反应是正常的吗');
@@ -420,7 +421,7 @@ function renderApp(name){
  if(name==='gpt'){
   const history=Array.isArray(saved.gptMessages)?saved.gptMessages:[];
   c.innerHTML=`<div class="gpt-app">
-   <header class="gpt-topbar"><button class="gpt-menu" type="button" data-action="gpt-menu-toggle" aria-label="打开侧边栏">☰</button><div class="gpt-brand"><img src="icons/icon_gpt.svg" alt=""><b>ChatGPT</b></div><span class="gpt-account">hz</span></header>
+   <header class="gpt-topbar"><button class="gpt-home" type="button" data-action="gpt-close" aria-label="返回桌面">‹</button><button class="gpt-menu" type="button" data-action="gpt-menu-toggle" aria-label="打开侧边栏">☰</button><div class="gpt-brand"><img src="icons/icon_gpt.svg" alt=""><b>ChatGPT</b></div><span class="gpt-account">hz</span></header>
    <aside class="gpt-sidebar ${saved.gptSidebarOpen?'open':''}" aria-hidden="${saved.gptSidebarOpen?'false':'true'}"><div class="gpt-sidebar-head"><b>ChatGPT</b><button type="button" data-action="gpt-menu-toggle" aria-label="关闭侧边栏">×</button></div><button class="gpt-new-chat" type="button" data-action="gpt-new-chat">＋ <span>新聊天</span></button><div class="gpt-sidebar-label">最近</div>${history.length?'<button type="button" class="gpt-history-item" data-action="gpt-menu-toggle">'+esc(history[history.length-1].text).slice(0,34)+'</button>':'<div class="gpt-sidebar-empty">暂无聊天记录</div>'}</aside>
    <button class="gpt-sidebar-scrim ${saved.gptSidebarOpen?'open':''}" type="button" data-action="gpt-menu-toggle" aria-label="关闭侧边栏"></button>
    <section class="gpt-chat" id="gptChatMessages">${history.length?history.map(m=>`<article class="gpt-message ${m.role==='user'?'user':'assistant'}"><div class="gpt-avatar">${m.role==='user'?'hz':'✳'}</div><div class="gpt-message-body">${esc(m.text).replace(/\n/g,'<br>')}</div></article>`).join(''):`<div class="gpt-welcome"><img src="icons/icon_gpt.svg" alt=""><h2>有什么可以帮忙的？</h2></div>`}
@@ -712,6 +713,7 @@ function startPhoneCall(number,name){if(!number)return;finishPhoneCall();saved.c
 appContent.addEventListener('click',async e=>{
  const act=e.target.closest('[data-action]')?.dataset.action;
  if(act){
+  if(act==='gpt-close'){saved.gptSidebarOpen=false;persist();closeApp();return}
   if(act==='browser-history-item'){const q=e.target.closest('[data-query]')?.dataset.query||'';const input=$('#browserUrl');if(input)input.value=q;return}
   if(act==='gpt-menu-toggle'){saved.gptSidebarOpen=!saved.gptSidebarOpen;persist();renderApp('gpt');return}
   if(act==='gpt-new-chat'){saved.gptMessages=[];saved.gptSidebarOpen=false;persist();renderApp('gpt');return}
