@@ -281,7 +281,7 @@ homeScreen.addEventListener('click',e=>{const item=e.target.closest('.app-item[d
 $('.widget-calendar')?.addEventListener('click',()=>openApp('calendar'));
 function closeApp(){if(document.querySelector('#kakaoVoiceCallOverlay'))finishKakaoVoiceCall();appView.classList.remove('open');appView.removeAttribute('data-app');currentApp='';activeChat=null;}
 $('#backBtn').addEventListener('click',closeApp);
-function openApp(name){if(name==='gpt'){window.open('https://chatgpt.com/','_blank','noopener,noreferrer');return;}if(document.querySelector('#kakaoVoiceCallOverlay'))finishKakaoVoiceCall();currentApp=name;appView.dataset.app=name;appTitle.textContent=appNames[name]||name;renderApp(name);appView.classList.add('open');}
+function openApp(name){if(document.querySelector('#kakaoVoiceCallOverlay'))finishKakaoVoiceCall();currentApp=name;appView.dataset.app=name;appTitle.textContent=appNames[name]||name;renderApp(name);appView.classList.add('open');}
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&appView.classList.contains('open'))closeApp()});
 function actionButton(label,action,cls=''){return `<button class="sim-btn ${cls}" data-action="${action}">${label}</button>`}
 function field(label,id,value='',placeholder=''){return `<label class="sim-field">${label}<input id="${id}" value="${esc(value)}" placeholder="${esc(placeholder)}"></label>`}
