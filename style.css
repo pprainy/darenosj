@@ -2026,3 +2026,6 @@ body { min-height: 100vh; min-height: 100dvh; }
 
 
 /* Incoming call buttons use distinct standard call / call_end SVG glyphs. */
+
+/* Use the native handset silhouettes as filled SVGs; do not stroke their paths. */
+.kakao-call-button-icon{flex:0 0 30px;overflow:visible}.kakao-call-button-icon svg{width:27px;height:27px;aspect-ratio:1;fill:currentColor!important;stroke:none!important;stroke-width:0!important;object-fit:contain;overflow:visible}
