@@ -440,15 +440,16 @@ function renderApp(name){
  const wrap=(inner,sub='')=>`<div class="sim-app ${name}"><div class="sim-app-subtitle">${sub}</div>${inner}</div>`;
  if(name==='gpt'){
   const history=Array.isArray(saved.gptMessages)?saved.gptMessages:[];
+  const conversationOpen=saved.gptConversationOpen===true;
   c.innerHTML=`<div class="gpt-app">
    <header class="gpt-topbar"><button class="gpt-home" type="button" data-action="gpt-close" aria-label="返回桌面">‹</button><button class="gpt-menu" type="button" data-action="gpt-menu-toggle" aria-label="打开侧边栏">☰</button><div class="gpt-brand"><img src="icons/icon_gpt.svg" alt=""><b>ChatGPT</b></div><span class="gpt-account">hz</span></header>
-   <aside class="gpt-sidebar ${saved.gptSidebarOpen?'open':''}" aria-hidden="${saved.gptSidebarOpen?'false':'true'}"><div class="gpt-sidebar-head"><b>ChatGPT</b><button type="button" data-action="gpt-menu-toggle" aria-label="关闭侧边栏">×</button></div><button class="gpt-new-chat" type="button" data-action="gpt-new-chat">＋ <span>新聊天</span></button><div class="gpt-sidebar-label">最近</div>${history.length?'<button type="button" class="gpt-history-item" data-action="gpt-menu-toggle">'+esc(saved.gptHistoryTitle||history[history.length-1].text).slice(0,34)+'</button>':'<div class="gpt-sidebar-empty">暂无聊天记录</div>'}</aside>
+   <aside class="gpt-sidebar ${saved.gptSidebarOpen?'open':''}" aria-hidden="${saved.gptSidebarOpen?'false':'true'}"><div class="gpt-sidebar-head"><b>ChatGPT</b><button type="button" data-action="gpt-menu-toggle" aria-label="关闭侧边栏">×</button></div><button class="gpt-new-chat" type="button" data-action="gpt-new-chat">＋ <span>新聊天</span></button><div class="gpt-sidebar-label">最近</div>${history.length?'<button type="button" class="gpt-history-item" data-action="gpt-open-history">'+esc(saved.gptHistoryTitle||'最近的聊天')+'</button>':'<div class="gpt-sidebar-empty">暂无聊天记录</div>'}</aside>
    <button class="gpt-sidebar-scrim ${saved.gptSidebarOpen?'open':''}" type="button" data-action="gpt-menu-toggle" aria-label="关闭侧边栏"></button>
-   <section class="gpt-chat" id="gptChatMessages">${history.length?history.map(m=>`<article class="gpt-message ${m.role==='user'?'user':'assistant'}"><div class="gpt-avatar">${m.role==='user'?'hz':'✳'}</div><div class="gpt-message-body">${esc(m.text).replace(/\n/g,'<br>')}</div></article>`).join(''):`<div class="gpt-welcome"><img src="icons/icon_gpt.svg" alt=""><h2>有什么可以帮忙的？</h2></div>`}
+   <section class="gpt-chat ${conversationOpen?'conversation-open':''}" id="gptChatMessages">${conversationOpen&&history.length?history.map(m=>`<article class="gpt-message ${m.role==='user'?'user':'assistant'}"><div class="gpt-avatar">${m.role==='user'?'hz':'✳'}</div><div class="gpt-message-body">${esc(m.text).replace(/\n/g,'<br>')}</div></article>`).join(''):`<div class="gpt-welcome"><img src="icons/icon_gpt.svg" alt=""><h2>有什么可以帮忙的？</h2></div>`}
    </section>
    <form class="gpt-composer" id="gptComposer"><button type="button" class="gpt-add" aria-label="添加附件">＋</button><textarea id="gptPrompt" rows="1" placeholder="向 GPT 发送消息" aria-label="输入消息"></textarea><button type="submit" aria-label="发送消息">↑</button></form>
   </div>`;
-  const chat=$('#gptChatMessages');if(chat)chat.scrollTop=chat.scrollHeight;
+  const chat=$('#gptChatMessages');if(chat&&conversationOpen)chat.scrollTop=chat.scrollHeight;
   return;
  }
  if(name==='notes'){
@@ -736,8 +737,9 @@ appContent.addEventListener('click',async e=>{
   if(act==='gpt-close'){saved.gptSidebarOpen=false;persist();closeApp();return}
   if(act==='browser-history-item'){const q=e.target.closest('[data-query]')?.dataset.query||'';const input=$('#browserUrl');if(input)input.value=q;return}
   if(act==='gpt-menu-toggle'){saved.gptSidebarOpen=!saved.gptSidebarOpen;persist();renderApp('gpt');return}
-  if(act==='gpt-new-chat'){saved.gptMessages=[];saved.gptSidebarOpen=false;persist();renderApp('gpt');return}
-  if(act==='gpt-send'){const input=$('#gptPrompt'),value=input?.value.trim();if(!value)return;saved.gptMessages=saved.gptMessages||[];saved.gptMessages.push({role:'user',text:value,date:Date.now()});persist();renderApp('gpt');return}
+  if(act==='gpt-open-history'){saved.gptConversationOpen=true;saved.gptSidebarOpen=false;persist();renderApp('gpt');return}
+  if(act==='gpt-new-chat'){saved.gptMessages=[];saved.gptHistoryTitle='';saved.gptConversationOpen=false;saved.gptSidebarOpen=false;persist();renderApp('gpt');return}
+  if(act==='gpt-send'){const input=$('#gptPrompt'),value=input?.value.trim();if(!value)return;saved.gptMessages=saved.gptMessages||[];saved.gptMessages.push({role:'user',text:value,date:Date.now()});saved.gptConversationOpen=true;persist();renderApp('gpt');return}
   if(act==='xhs-search-open'){saved.xhsTab='search';saved.xhsQuery='';persist();renderApp('xiaohongshu');setTimeout(()=>$('#xhsSearchInput')?.focus(),40);return}
   if(act==='xhs-search-back'){saved.xhsTab='home';persist();renderApp('xiaohongshu');return}
  if(act==='xhs-clear-history'){
