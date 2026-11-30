@@ -2029,3 +2029,7 @@ body { min-height: 100vh; min-height: 100dvh; }
 
 /* Use the native handset silhouettes as filled SVGs; do not stroke their paths. */
 .kakao-call-button-icon{flex:0 0 30px;overflow:visible}.kakao-call-button-icon svg{width:27px;height:27px;aspect-ratio:1;fill:currentColor!important;stroke:none!important;stroke-width:0!important;object-fit:contain;overflow:visible}
+
+
+/* Compact call-status rows; match the footprint of a regular chat bubble. */
+.kakao-call-log-bubble{min-height:0!important;max-width:max-content!important;gap:6px!important;padding:6px 9px!important;border-radius:18px!important}.kakao-call-log-icon{width:19px!important;height:19px!important;flex:0 0 19px!important}.kakao-call-log-icon svg{width:19px!important;height:19px!important;fill:currentColor!important;stroke:none!important}.kakao-call-log-label{font-size:13px!important;line-height:18px!important}.kakao-call-log-bubble strong{font-size:13px!important;margin-left:3px!important}
