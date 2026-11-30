@@ -2194,3 +2194,10 @@ body { min-height: 100vh; min-height: 100dvh; }
 .gpt-home{width:34px;height:38px;flex:0 0 34px;border:0;background:transparent;color:#333;font-size:32px;line-height:1;display:grid;place-items:center;padding:0}
 .gpt-menu{flex:0 0 38px!important}
 .gpt-brand{flex:1!important}
+
+
+/* Browser: let the Safari home surface occupy the full app content area. */
+.app-view.open:has(.sim-app.browser)>.app-content{display:flex!important;flex-direction:column!important;height:calc(100% - 112px)!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important}
+.app-view.open:has(.sim-app.browser)>.app-content>.sim-app.browser{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;width:100%!important;height:100%!important;min-height:0!important;padding:10px 12px 0!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important}
+.sim-app.browser .browser-home{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;height:100%!important}
+.sim-app.browser .browser-bottom{flex:0 0 auto!important;margin-top:auto!important;padding-bottom:max(6px,env(safe-area-inset-bottom))!important}
