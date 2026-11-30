@@ -2119,3 +2119,13 @@ body { min-height: 100vh; min-height: 100dvh; }
 .sim-app.mail{display:flex!important;flex-direction:column!important;min-height:100%!important;padding-bottom:0!important}
 .sim-app.mail .mail-list{flex:1 0 auto}
 .sim-app.mail .mail-bottom{position:sticky!important;bottom:0!important;flex:0 0 auto!important;width:calc(100% + 28px)!important;margin:auto -14px 0!important;padding:11px 4px max(13px,env(safe-area-inset-bottom))!important;z-index:5}
+
+
+/* Incoming KakaoTalk call: give the answer and decline buttons a little more separation. */
+.kakao-voice-call-overlay.kakao-incoming-call .kakao-call-controls.incoming-controls{gap:38px!important}
+
+/* Mail: make the tab bar stay at the bottom of the app viewport while the inbox scrolls above it. */
+.app-view.open:has(.sim-app.mail)>.app-content{display:flex!important;flex-direction:column!important;min-height:0!important;height:100%!important;overflow:hidden!important;padding:0!important}
+.app-view.open:has(.sim-app.mail)>.app-content>.sim-app.mail{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;height:100%!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important;padding-bottom:0!important}
+.app-view.open:has(.sim-app.mail) .mail-list{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}
+.app-view.open:has(.sim-app.mail) .mail-bottom{position:relative!important;bottom:auto!important;flex:0 0 auto!important;margin-top:auto!important;margin-bottom:0!important}
