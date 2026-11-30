@@ -2020,3 +2020,6 @@ body { min-height: 100vh; min-height: 100dvh; }
 .kakao-call-button-icon svg{width:28px;height:28px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .kakao-call-tool>span{width:28px;height:28px;display:grid;place-items:center;font-size:0!important}
 .kakao-call-tool>span svg{width:25px;height:25px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* KakaoTalk call history bubbles, styled like native chat call records */
+.kakao-call-log-bubble{display:flex;align-items:center;gap:12px;min-width:220px;max-width:270px;min-height:66px;padding:12px 16px;border-radius:24px;background:#fff;color:#222;box-sizing:border-box}.kakao-call-log-icon{width:30px;height:30px;display:grid;place-items:center;color:#444;flex:0 0 30px}.kakao-call-log-icon svg{width:30px;height:30px;fill:currentColor}.kakao-call-log-label{font-size:17px;white-space:nowrap}.kakao-call-log-bubble strong{margin-left:auto;font-size:17px;font-weight:500;white-space:nowrap}
