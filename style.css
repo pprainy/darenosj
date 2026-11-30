@@ -347,6 +347,9 @@ body { min-height: 100vh; min-height: 100dvh; }
 .sim-app.xiaohongshu .xhs-search-section-title{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600;margin-bottom:15px}
 .sim-app.xiaohongshu .xhs-search-section-title button{border:0;background:none;color:#999;font-size:18px}
 .sim-app.xiaohongshu .xhs-history-list{display:flex;flex-wrap:wrap;gap:9px}
+.sim-app.xiaohongshu .xhs-search-section-title .xhs-clear-history-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:0 10px;border:1px solid #e7e7e7;border-radius:16px;background:#fff;color:#666;font-size:12px;font-weight:500}
+.sim-app.xiaohongshu .xhs-search-section-title .xhs-clear-history-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sim-app.xiaohongshu .xhs-search-section-title .xhs-clear-history-btn:active{background:#f5f5f5}
 .sim-app.xiaohongshu .xhs-history-list button{border:1px solid #eee;border-radius:22px;background:#fff;padding:8px 14px;color:#555;font-size:13px}
 .sim-app.xiaohongshu .xhs-muted{font-size:12px;color:#bbb}
 .sim-app.xiaohongshu .xhs-suggest-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px 12px}
