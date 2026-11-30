@@ -1967,3 +1967,37 @@ body { min-height: 100vh; min-height: 100dvh; }
 .x-content:has(.x-thread-page){padding-bottom:116px!important;overflow-y:auto!important}
 .x-thread-composer{position:fixed!important;left:0!important;right:0!important;bottom:58px!important;z-index:19!important;width:100%!important;min-height:62px!important;box-sizing:border-box!important;margin:0!important;padding:10px 14px!important;background:#fff!important;border-top:1px solid #eff3f4!important}
 .x-thread-page{padding:0 0 150px!important;min-height:100%!important}
+/* KakaoTalk call UI, message notification and attachment sheet */
+.kakao-message-banner{position:sticky;top:8px;z-index:55;width:calc(100% - 24px);margin:8px 12px -70px;min-height:64px;padding:10px 13px;display:flex;align-items:center;gap:11px;text-align:left;border:1px solid #ffffffa8;border-radius:17px;background:#fffffff2;box-shadow:0 8px 28px #17212b30;color:#222;backdrop-filter:blur(18px);animation:kakaoBannerIn .28s ease-out}
+.kakao-banner-avatar .contact-avatar,.kakao-banner-avatar>span{width:42px;height:42px;display:block;border-radius:50%;overflow:hidden}
+.kakao-banner-avatar img{width:100%;height:100%;object-fit:cover}
+.kakao-banner-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.kakao-banner-copy b{font-size:14px;font-weight:700}
+.kakao-banner-copy small{font-size:13px;color:#454545;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kakao-banner-app{font-size:11px;color:#888;align-self:flex-start}
+.kakao-unread-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#f04452;margin:0 2px 0 auto}
+.kakao-plus-sheet{padding:14px 12px 18px;background:#f7f7f7;border-top:1px solid #e5e5e5}
+.kakao-plus-dismiss{display:block;margin:0 0 10px auto;border:0;background:transparent;color:#777;font-size:12px}
+.kakao-plus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kakao-plus-grid button{display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:transparent;color:#333;padding:8px 2px}
+.kakao-plus-grid button span{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#fff;box-shadow:0 1px 3px #00000010;font-size:24px;color:#444}
+.kakao-plus-grid button small{font-size:11px;color:#555}
+.kakao-call-topline{position:absolute;top:calc(env(safe-area-inset-top) + 18px);left:0;right:0;text-align:center;font-size:12px;letter-spacing:.3px;color:#c9cdd3}
+.kakao-voice-call-overlay{justify-content:center;gap:0;padding:80px 28px max(48px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 25%,#48515e 0%,#252b34 42%,#11151b 100%)}
+.kakao-call-info{margin:0 auto;gap:13px}
+.kakao-call-info>strong{font-size:29px;font-weight:600;letter-spacing:.3px;margin-top:13px}
+.kakao-call-info>span{font-size:14px;color:#d7dbe1}
+.kakao-call-status{font-size:13px;color:#aeb6c1}
+.kakao-call-avatar{width:116px!important;height:116px!important;flex:0 0 116px!important;box-shadow:0 8px 28px #0005}
+.kakao-call-controls{position:absolute;left:0;right:0;bottom:max(54px,calc(env(safe-area-inset-bottom) + 34px));display:flex;justify-content:center;align-items:center;gap:70px}
+.kakao-call-answer,.kakao-call-decline{width:68px;height:68px;border:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;box-shadow:0 5px 20px #0004}
+.kakao-call-answer{background:#26c65b}
+.kakao-call-decline{background:#f0444c}
+.kakao-call-answer small,.kakao-call-decline small,.kakao-call-tool small{font-size:10px;color:#fff}
+.kakao-call-button-icon{font-size:28px;line-height:1;font-weight:400}
+.kakao-call-tool{width:66px;height:66px;border:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#ffffff25;color:#fff}
+.kakao-call-tool>span{font-size:23px}
+.kakao-call-tool.active{background:#fff;color:#252b34}
+.kakao-call-tool.active small{color:#252b34}
+.kakao-call-connected .kakao-call-info{transform:translateY(-20px)}
+@keyframes kakaoBannerIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
