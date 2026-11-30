@@ -2025,6 +2025,4 @@ body { min-height: 100vh; min-height: 100dvh; }
 .kakao-call-log-bubble{display:inline-flex;align-items:center;gap:9px;width:max-content;min-width:0;max-width:210px;min-height:48px;padding:8px 12px;border-radius:22px;background:#fff;color:#222;box-sizing:border-box}.kakao-call-log-icon{width:25px;height:25px;display:grid;place-items:center;color:#444;flex:0 0 25px}.kakao-call-log-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.kakao-call-log-label{font-size:14px;white-space:nowrap}.kakao-call-log-bubble strong{margin-left:6px;font-size:15px;font-weight:500;white-space:nowrap}
 
 
-/* Incoming KakaoTalk actions: decline handset faces the opposite direction. */
-.kakao-incoming-call .kakao-call-answer .kakao-call-button-icon svg{transform:rotate(0deg)}
-.kakao-incoming-call .kakao-call-decline .kakao-call-button-icon svg{transform:rotate(180deg)}
+/* Incoming call buttons use distinct standard call / call_end SVG glyphs. */
