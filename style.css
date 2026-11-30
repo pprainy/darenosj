@@ -2023,3 +2023,5 @@ body { min-height: 100vh; min-height: 100dvh; }
 
 /* KakaoTalk call history bubbles, styled like native chat call records */
 .kakao-call-log-bubble{display:flex;align-items:center;gap:12px;min-width:220px;max-width:270px;min-height:66px;padding:12px 16px;border-radius:24px;background:#fff;color:#222;box-sizing:border-box}.kakao-call-log-icon{width:30px;height:30px;display:grid;place-items:center;color:#444;flex:0 0 30px}.kakao-call-log-icon svg{width:30px;height:30px;fill:currentColor}.kakao-call-log-label{font-size:17px;white-space:nowrap}.kakao-call-log-bubble strong{margin-left:auto;font-size:17px;font-weight:500;white-space:nowrap}
+
+.kakao-call-answer .kakao-call-button-icon svg{transform:rotate(0deg)}.kakao-call-decline .kakao-call-button-icon svg{transform:rotate(180deg)}
