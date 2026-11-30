@@ -2047,3 +2047,9 @@ body { min-height: 100vh; min-height: 100dvh; }
 .kakao-chat .chat-nav-person strong{max-width:calc(100% - 42px);text-align:center}
 .kakao-chat .chat-nav-tools{margin-left:auto;z-index:1}
 .kakao-chat .chat-nav>button:first-child{z-index:1;flex:0 0 34px}
+
+
+/* Keep KakaoTalk's in-call controls grouped instead of spreading across the screen. */
+.kakao-voice-call-overlay .kakao-call-controls{justify-content:center!important;gap:22px!important}
+.kakao-voice-call-overlay .kakao-call-tool{flex:0 0 66px}
+.kakao-voice-call-overlay .kakao-call-decline{flex:0 0 68px}
