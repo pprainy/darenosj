@@ -2108,3 +2108,14 @@ body { min-height: 100vh; min-height: 100dvh; }
 .sim-app.mail .mail-detail-meta{align-items:center;padding:12px 0;border-color:#edf0f4;color:#3b4351}
 .sim-app.mail .mail-detail-meta small{font-size:10px;white-space:nowrap}
 .sim-app.mail .mail-detail p{color:#424a58;font-size:14px;line-height:1.8;padding-top:18px}
+
+
+/* Give the in-call answer and hang-up controls more breathing room. */
+.kakao-voice-call-overlay.kakao-call-connected .kakao-call-controls{gap:38px!important}
+.kakao-voice-call-overlay.kakao-call-connected .kakao-call-controls>.kakao-call-tool{flex-basis:70px!important}
+.kakao-voice-call-overlay.kakao-call-connected .kakao-call-controls>.kakao-call-decline{flex-basis:72px!important}
+
+/* Keep Mail's tab bar anchored to the bottom edge of its app viewport. */
+.sim-app.mail{display:flex!important;flex-direction:column!important;min-height:100%!important;padding-bottom:0!important}
+.sim-app.mail .mail-list{flex:1 0 auto}
+.sim-app.mail .mail-bottom{position:sticky!important;bottom:0!important;flex:0 0 auto!important;width:calc(100% + 28px)!important;margin:auto -14px 0!important;padding:11px 4px max(13px,env(safe-area-inset-bottom))!important;z-index:5}
