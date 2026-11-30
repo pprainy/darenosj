@@ -412,6 +412,18 @@ function renderSocialMore(app){
 function renderApp(name){
  const c=appContent;
  const wrap=(inner,sub='')=>`<div class="sim-app ${name}"><div class="sim-app-subtitle">${sub}</div>${inner}</div>`;
+ if(name==='gpt'){
+  const history=Array.isArray(saved.gptMessages)?saved.gptMessages:[];
+  c.innerHTML=`<div class="gpt-app">
+   <header class="gpt-topbar"><button class="gpt-menu" type="button" aria-label="菜单">☰</button><div class="gpt-brand"><img src="icons/icon_gpt.svg" alt=""><b>ChatGPT</b></div><span class="gpt-account">hz</span></header>
+   <section class="gpt-chat" id="gptChatMessages">${history.length?history.map(m=>`<article class="gpt-message ${m.role==='user'?'user':'assistant'}"><div class="gpt-avatar">${m.role==='user'?'hz':'✳'}</div><div class="gpt-message-body">${esc(m.text).replace(/\n/g,'<br>')}</div></article>`).join(''):`<div class="gpt-welcome"><img src="icons/icon_gpt.svg" alt=""><h2>有什么可以帮忙的？</h2><p>这是 GPT 的本地界面预览</p><div class="gpt-notice">当前为演示模式，消息会保存在本机，但尚未连接 AI，因此不会生成真实回复。</div></div>`}
+   </section>
+   <form class="gpt-composer" id="gptComposer"><textarea id="gptPrompt" rows="1" placeholder="向 GPT 发送消息" aria-label="输入消息"></textarea><button type="submit" aria-label="发送消息">↑</button></form>
+   <div class="gpt-footnote">默认登录用户：hz · 本地演示</div>
+  </div>`;
+  const chat=$('#gptChatMessages');if(chat)chat.scrollTop=chat.scrollHeight;
+  return;
+ }
  if(name==='notes'){
   appView.classList.remove('notes-editing');
   const notes=saved.notes||[];
@@ -694,6 +706,7 @@ function startPhoneCall(number,name){if(!number)return;finishPhoneCall();saved.c
 appContent.addEventListener('click',async e=>{
  const act=e.target.closest('[data-action]')?.dataset.action;
  if(act){
+  if(act==='gpt-send'){const input=$('#gptPrompt'),value=input?.value.trim();if(!value)return;saved.gptMessages=saved.gptMessages||[];saved.gptMessages.push({role:'user',text:value,date:Date.now()});persist();renderApp('gpt');return}
   if(act==='xhs-search-open'){saved.xhsTab='search';saved.xhsQuery='';persist();renderApp('xiaohongshu');setTimeout(()=>$('#xhsSearchInput')?.focus(),40);return}
   if(act==='xhs-search-back'){saved.xhsTab='home';persist();renderApp('xiaohongshu');return}
  if(act==='xhs-clear-history'){
@@ -822,6 +835,7 @@ appContent.addEventListener('pointerup',()=>clearTimeout(chatPressTimer));
 appContent.addEventListener('pointercancel',()=>clearTimeout(chatPressTimer));
 appContent.addEventListener('contextmenu',e=>{const line=e.target.closest('.chat-line[data-message-index]');if(!line)return;e.preventDefault();clearTimeout(chatPressTimer);const host=$('#chatActionHost'),idx=Number(line.dataset.messageIndex),msg=(saved[currentApp]||[]).find(x=>x.to===activeChat)?.thread?.[idx];if(!host||!msg)return;appContent.querySelectorAll('.chat-message-actions').forEach(el=>el.remove());line.querySelector('.chat-message-actions')?.remove();line.insertAdjacentHTML('beforeend','<div class="chat-message-actions" data-message-index="'+idx+'"><button data-action="message-copy">复制</button>'+(msg.type==='voice'?'<button data-action="message-transcribe">转文字</button>':'')+(msg.from==='me'&&!msg.recalled?'<button data-action="message-recall">撤回</button>':'')+'<button data-action="message-delete">删除</button><button data-action="message-menu-close">取消</button></div>');});
 appContent.addEventListener('keydown',e=>{if(e.target.id==='chatInput'&&e.key==='Enter'){e.preventDefault();const b=appContent.querySelector('[data-action="send-chat"]');b?.click()}});
+appContent.addEventListener('keydown',e=>{if(e.target.id==='gptPrompt'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#gptComposer')?.requestSubmit()}});
 appContent.addEventListener('change',e=>{
  if(e.target.matches('[data-chat-setting]')){const person=e.target.dataset.person;let item=(saved[currentApp]||[]).find(x=>x.to===person);if(!item){item={to:person,thread:[]};saved[currentApp].push(item)}if(e.target.dataset.chatSetting==='mute')item.muted=e.target.checked;if(e.target.dataset.chatSetting==='pinned')item.pinned=e.target.checked;if(e.target.dataset.chatSetting==='saved')item.savedContact=e.target.checked;persist();toast('聊天设置已保存')}
  if(e.target.matches('[data-setting]')){saved.settings=saved.settings||{};saved.settings[e.target.dataset.setting]=e.target.checked;persist();document.body.classList.toggle('sim-dark',!!saved.settings.dark);toast('设置已保存')}
@@ -829,6 +843,7 @@ appContent.addEventListener('change',e=>{
 });
 appContent.addEventListener('change',e=>{if(e.target.id==='noteAttachmentInput'){const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('请选择图片');return}if(file.size>5*1024*1024){toast('图片请控制在 5MB 以内');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{noteDraftAttachments.push(reader.result);const box=$('#notesAttachments');if(box)box.innerHTML=noteDraftAttachments.map((src,i)=>'<div class="notes-attachment"><img src="'+src+'" alt="备忘录附件"><button type="button" data-action="remove-note-attachment" data-index="'+i+'" aria-label="移除附件">×</button></div>').join('');};reader.readAsDataURL(file);}});
 appContent.addEventListener('submit',e=>{
+ if(e.target&&e.target.id==='gptComposer'){e.preventDefault();const input=$('#gptPrompt'),value=input?.value.trim();if(!value)return;saved.gptMessages=saved.gptMessages||[];saved.gptMessages.push({role:'user',text:value,date:Date.now()});persist();renderApp('gpt');return}
  if(e.target&&e.target.id==='xhsSearchForm'){
   e.preventDefault();const q=($('#xhsSearchInput')?.value||'').trim();if(!q){toast('请输入搜索内容');return}
   saved.xhsQuery=q;saved.xhsSearchHistory=[q,...(saved.xhsSearchHistory||[]).filter(x=>x!==q)].slice(0,12);saved.xhsTab='search-results';persist();renderApp('xiaohongshu');
