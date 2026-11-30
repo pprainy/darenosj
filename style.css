@@ -2189,3 +2189,8 @@ body { min-height: 100vh; min-height: 100dvh; }
 .browser-recent-list button{display:flex;align-items:center;gap:9px;border:0;background:transparent;text-align:left;padding:9px 5px;color:#555;font-size:13px;border-bottom:1px solid #eee}
 .browser-recent-list button svg{flex:0 0 16px;color:#888}
 .browser-recent-list button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.gpt-topbar{justify-content:flex-start!important;gap:8px!important}
+.gpt-home{width:34px;height:38px;flex:0 0 34px;border:0;background:transparent;color:#333;font-size:32px;line-height:1;display:grid;place-items:center;padding:0}
+.gpt-menu{flex:0 0 38px!important}
+.gpt-brand{flex:1!important}
