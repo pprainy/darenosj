@@ -2201,3 +2201,16 @@ body { min-height: 100vh; min-height: 100dvh; }
 .app-view.open:has(.sim-app.browser)>.app-content>.sim-app.browser{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;width:100%!important;height:100%!important;min-height:0!important;padding:10px 12px 0!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important}
 .sim-app.browser .browser-home{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;height:100%!important}
 .sim-app.browser .browser-bottom{flex:0 0 auto!important;margin-top:auto!important;padding-bottom:max(6px,env(safe-area-inset-bottom))!important}
+
+
+/* GPT conversation follows the clean ChatGPT transcript style: no per-message avatars. */
+.gpt-message{display:block!important;width:100%!important;max-width:100%!important;flex:0 0 auto!important}
+.gpt-message.user{align-self:flex-end!important;width:auto!important;max-width:88%!important;margin-left:auto!important}
+.gpt-message.assistant{align-self:stretch!important;width:100%!important;max-width:100%!important}
+.gpt-avatar{display:none!important}
+.gpt-message-body{display:block!important;max-width:100%!important;padding:0!important;border-radius:0!important;background:transparent!important;overflow-wrap:anywhere!important}
+.gpt-message.user .gpt-message-body{padding:10px 14px!important;border-radius:18px!important;background:#f4f4f4!important}
+.gpt-message.assistant .gpt-message-body{padding:2px 0!important;background:transparent!important;line-height:1.75!important}
+.gpt-message-body strong{font-weight:650}
+.gpt-chat.conversation-open{gap:22px!important;padding:20px 8px 18px!important}
+.gpt-welcome{margin:auto!important}
