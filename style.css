@@ -2132,3 +2132,28 @@ body { min-height: 100vh; min-height: 100dvh; }
 .app-view.open:has(.sim-app.mail)>.app-content>.sim-app.mail{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;height:100%!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important;padding-bottom:0!important}
 .app-view.open:has(.sim-app.mail) .mail-list{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}
 .app-view.open:has(.sim-app.mail) .mail-bottom{position:relative!important;bottom:auto!important;flex:0 0 auto!important;margin-top:auto!important;margin-bottom:0!important}
+
+
+/* GPT local chat app preview */
+.gpt-app{height:100%;min-height:0;display:flex;flex-direction:column;background:#fff;color:#202123;margin:-52px -15px -34px;padding:calc(env(safe-area-inset-top) + 8px) 14px 12px;box-sizing:border-box}
+.gpt-topbar{height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;padding:0 2px}
+.gpt-menu{border:0;background:transparent;font-size:22px;color:#555;padding:8px}
+.gpt-brand{display:flex;align-items:center;gap:7px;font-size:17px}
+.gpt-brand img{width:25px;height:25px;object-fit:contain}
+.gpt-account{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e8e8e8;color:#333;font-size:12px;font-weight:700}
+.gpt-chat{flex:1;min-height:0;overflow-y:auto;padding:18px 4px 16px;display:flex;flex-direction:column;gap:18px}
+.gpt-welcome{margin:auto;max-width:290px;text-align:center;padding:22px 10px}
+.gpt-welcome img{width:52px;height:52px;object-fit:contain}
+.gpt-welcome h2{font-size:21px;font-weight:600;margin:14px 0 6px}
+.gpt-welcome p{color:#888;font-size:13px;margin:0 0 18px}
+.gpt-notice{padding:12px 14px;border-radius:14px;background:#f4f4f4;color:#666;font-size:12px;line-height:1.6;text-align:left}
+.gpt-message{display:flex;align-items:flex-start;gap:10px;max-width:100%;font-size:15px;line-height:1.65;white-space:normal}
+.gpt-message.user{flex-direction:row-reverse}
+.gpt-avatar{width:29px;height:29px;flex:0 0 29px;border-radius:50%;display:grid;place-items:center;background:#ececec;color:#333;font-size:11px;font-weight:700}
+.gpt-message.assistant .gpt-avatar{background:#111;color:#fff;font-size:18px}
+.gpt-message-body{max-width:calc(100% - 42px);padding:9px 12px;border-radius:16px;background:#f3f3f3;overflow-wrap:anywhere}
+.gpt-message.user .gpt-message-body{background:#e9e9e9}
+.gpt-composer{display:flex;align-items:flex-end;gap:8px;padding:9px 10px;border:1px solid #ddd;border-radius:23px;background:#fff;box-shadow:0 2px 10px #0000000a}
+.gpt-composer textarea{flex:1;min-width:0;max-height:110px;resize:none;border:0;outline:0;background:transparent;font:15px/1.45 inherit;padding:6px 2px;color:#222}
+.gpt-composer button{width:34px;height:34px;flex:0 0 34px;border:0;border-radius:50%;background:#111;color:#fff;font-size:23px;line-height:1;display:grid;place-items:center}
+.gpt-footnote{text-align:center;color:#999;font-size:10px;padding:8px 0 0}
