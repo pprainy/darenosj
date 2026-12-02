@@ -2214,3 +2214,21 @@ body { min-height: 100vh; min-height: 100dvh; }
 .gpt-message-body strong{font-weight:650}
 .gpt-chat.conversation-open{gap:22px!important;padding:20px 8px 18px!important}
 .gpt-welcome{margin:auto!important}
+
+
+/* Browser in-app search results and prominent AI answer card. */
+.sim-app.browser .browser-home{min-height:0!important;height:100%!important;gap:0!important}
+.sim-app.browser .browser-form{display:flex!important;align-items:center!important;flex:0 0 auto!important}
+.sim-app.browser .browser-form input{flex:1!important;min-width:0!important}
+.sim-app.browser .browser-results{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;padding:15px 1px 18px!important}
+.sim-app.browser .browser-ai-card{padding:17px 16px 18px!important;margin:0 0 19px!important;border:1px solid #e7e7eb!important;border-radius:19px!important;background:#fff!important;box-shadow:0 3px 12px #00000008!important}
+.sim-app.browser .browser-ai-label{display:flex!important;align-items:center!important;gap:7px!important;margin-bottom:14px!important;color:#555!important;font-size:12px!important}
+.sim-app.browser .browser-ai-label svg{width:18px!important;height:18px!important;stroke:currentColor!important;fill:none!important}
+.sim-app.browser .browser-ai-card>strong{display:block!important;margin:0 0 9px!important;color:#111!important;font-size:27px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.7px!important}
+.sim-app.browser .browser-ai-card>p{margin:0!important;color:#555!important;font-size:13px!important;line-height:1.75!important}
+.sim-app.browser .browser-results-heading{margin:0 4px 10px!important;color:#252525!important;font-size:15px!important;font-weight:700!important}
+.sim-app.browser .browser-result-item{padding:13px 4px 15px!important;border-bottom:1px solid #e7e7eb!important}
+.sim-app.browser .browser-result-item small{display:block!important;margin-bottom:6px!important;color:#85858b!important;font-size:10px!important}
+.sim-app.browser .browser-result-item b{display:block!important;color:#2459a6!important;font-size:15px!important;font-weight:650!important;line-height:1.45!important}
+.sim-app.browser .browser-result-item p{margin:5px 0 0!important;color:#555!important;font-size:12px!important;line-height:1.6!important}
+.sim-app.browser .browser-bottom{flex:0 0 auto!important}
