@@ -2232,3 +2232,7 @@ body { min-height: 100vh; min-height: 100dvh; }
 .sim-app.browser .browser-result-item b{display:block!important;color:#2459a6!important;font-size:15px!important;font-weight:650!important;line-height:1.45!important}
 .sim-app.browser .browser-result-item p{margin:5px 0 0!important;color:#555!important;font-size:12px!important;line-height:1.6!important}
 .sim-app.browser .browser-bottom{flex:0 0 auto!important}
+
+/* Browser search results: visible back control beside the address/search field. */
+.sim-app.browser .browser-form .browser-back-button{display:grid!important;place-items:center!important;flex:0 0 32px!important;width:32px!important;height:32px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#f0f0f4!important;color:#333!important}
+.sim-app.browser .browser-form .browser-back-button svg{width:19px!important;height:19px!important;stroke:currentColor!important;fill:none!important}
