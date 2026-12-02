@@ -660,7 +660,14 @@ if(
    ['美妆','男生护肤顺序｜早上三步就够','洁面后先保湿，再涂防晒。容易出油的区域少量叠加，先把皮肤状态稳定下来。','xhs-assets/beauty_03.jpg','1.6万','日常护理笔记','🧴'],
    ['出片','男生夜景人像｜找一块干净的光','站在店铺暖光边缘，曝光稍微压低一点，避免背景灯牌过曝，人物轮廓会更清晰。','xhs-assets/photo_03.jpg','9860','夜景出片指南','🌙'],
    ['韩语学习','韩语学习桌面｜一页笔记怎么整理','把单词、例句和易错点分成三栏，每天复习旧词再增加少量新词，笔记更容易回看。','xhs-assets/korean_03.jpg','6048','自习室记录','✏️'],
-   ['美妆','男生唇部护理｜自然润色不油亮','睡前厚涂润唇膏，白天用纸巾轻压掉多余油光，选择透明或低饱和润色款更自然。','xhs-assets/beauty_04.jpg','1.2万','清爽护理研究所','🫧']
+   ['美妆','男生唇部护理｜自然润色不油亮','睡前厚涂润唇膏，白天用纸巾轻压掉多余油光，选择透明或低饱和润色款更自然。','xhs-assets/beauty_04.jpg','1.2万','清爽护理研究所','🫧'],
+   ['情感','哥哥太受欢迎了，吃醋是不是很正常？','明明知道他身边有很多朋友，还是会忍不住在意。其实先照顾好自己的情绪，再慢慢说出在意的地方就好。','xhs-assets/selfie_01.jpg','1.8万','一点心事研究所','💗','哥哥太受欢迎了不开心是正常的吗 太喜欢哥哥了怎么办 哥哥 情感 关系 吃醋'],
+   ['情感','太喜欢一个人怎么办｜把喜欢放回日常里','会期待他的消息，也会因为一句话开心很久。喜欢没有标准答案，保留自己的生活节奏也很重要。','xhs-assets/photo_01.jpg','9652','日常情绪收藏夹','🤍','太喜欢哥哥了怎么办 哥哥 情感 关系 喜欢'],
+   ['旅行','韩国周末打卡｜首尔适合慢慢逛的街区','从街边咖啡店到有设计感的小店，留一点时间散步，比赶行程更容易遇见喜欢的角落。','xhs-assets/photo_02.jpg','2.1万','周末在韩国','📍','韩国打卡地点推荐 韩国 首尔 打卡 旅行'],
+   ['旅行','礼山一日散步｜安静又适合拍照的小地方','想避开热门景点的话，可以把礼山安排成慢节奏的一天：沿街走走、找家咖啡店，再拍些沿途风景。','xhs-assets/photo_03.jpg','7438','在韩生活手记','🌿','礼山 韩国打卡地点推荐 韩国 旅行 忠清南道'],
+   ['旅行','礼山周边怎么安排半日行程？','不需要排得太满，选一两个想去的地方，留出吃饭和散步的时间，拍照也会更从容。','xhs-assets/photo_01.jpg','5286','周末出走计划','☁️','礼山 韩国 旅行 打卡'],
+   ['学习','AI寻物提示词怎么写｜把线索整理清楚','描述最后一次看到物品的时间、地点、物品特征和已经找过的位置，能让整理线索更有条理。','xhs-assets/korean_01.jpg','1.3万','效率工具分享','✏️','寻物ai指令 AI寻物 提示词 寻物 线索'],
+   ['学习','寻物记录模板｜先排除最容易遗漏的地方','按房间、收纳袋、洗衣区和最近整理过的位置逐项检查，找到线索后及时记下来，避免重复翻找。','xhs-assets/korean_02.jpg','6891','生活整理研究所','📝','寻物ai指令 寻物 失物 线索 整理']
   ];
   const categories=['推荐','穿搭','美食','旅行','日常','学习','家居','情感'];
   const nav=(active)=>'<div class="xhs-bottom"><button class="'+(active==='home'?'active':'')+'" data-action="xhs-tab" data-tab="home">首页</button><button class="'+(active==='mall'?'active':'')+'" data-action="xhs-tab" data-tab="mall">市集</button><button class="xhs-plus" aria-label="发布">＋</button><button class="'+(active==='messages'?'active':'')+'" data-action="xhs-tab" data-tab="messages">消息</button><button class="'+(active==='me'?'active':'')+'" data-action="xhs-tab" data-tab="me">我</button></div>';
@@ -674,7 +681,8 @@ if(
   };
   const searchPage=(results=false)=>{
     const escapedQuery=esc(query);
-    const hits=feed.filter(p=>(p[0]+' '+p[1]+' '+p[2]).toLowerCase().includes(query.toLowerCase()));
+    const normalizedQuery=query.trim().toLowerCase();
+    const hits=feed.filter(p=>(p.join(' ')).toLowerCase().includes(normalizedQuery));
     return '<div class="xhs-scroll xhs-search-page"><div class="xhs-search-head"><button class="xhs-back" data-action="xhs-search-back">‹</button><form class="xhs-search-form" id="xhsSearchForm"><span>⌕</span><input id="xhsSearchInput" value="'+escapedQuery+'" placeholder="搜索你感兴趣的内容" autocomplete="off"><button type="button" class="xhs-camera" aria-label="图片搜索">▣</button><button type="submit" class="xhs-submit">搜索</button></form></div>'+
       (results?'<div class="xhs-search-results-title">搜索结果</div><div class="xhs-masonry">'+(hits.length?hits.map(card).join(''):'<div class="xhs-search-empty">没有找到相关笔记，试试其他关键词吧</div>')+'</div>':
       '<section class="xhs-search-section"><div class="xhs-search-section-title"><span>历史记录</span><button type="button" class="xhs-clear-history-btn" data-action="xhs-clear-history" aria-label="清空搜索记录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m3.5 3v7m5-7v7"/></svg><span>清空</span></button></div><div class="xhs-history-list">'+(history.length?history.map(h=>'<button type="button" data-action="xhs-history-item" data-query="'+esc(h)+'">'+esc(h)+'</button>').join(''):'<span class="xhs-muted">暂无搜索记录</span>')+'</div></section><section class="xhs-search-section"><div class="xhs-search-section-title">猜你想搜 <span>···</span></div><div class="xhs-suggest-grid">'+suggestions().map(w=>'<button type="button" data-action="xhs-suggestion" data-query="'+esc(w)+'">'+esc(w)+'</button>').join('')+'</div></section>')+'</div>'+nav('home');
