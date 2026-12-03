@@ -6,7 +6,8 @@ const keypad=$('.keypad'), appView=$('#appView'), appTitle=$('#appTitle'), appCo
 const STORE='ryryry-simulator-v3-content';
 const saved = (()=>{try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return {}}})();
 const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(saved))}catch(e){}};
-function registerTriggerTip(id,text){saved.triggerTips=Array.isArray(saved.triggerTips)?saved.triggerTips:[];const existing=saved.triggerTips.find(x=>x.id===id);if(existing)existing.text=text;else saved.triggerTips.push({id,text});saved.notes=Array.isArray(saved.notes)?saved.notes:[];let note=saved.notes.find(x=>String(x.title||'').toLowerCase()==='tips');const body=['触发提示',...saved.triggerTips.map((tip,index)=>(index+1)+'. '+tip.text),'','后续新增的互动触发提示也会继续记录在这里。'].join('\n');if(note){note.body=body;note.date=note.date||'今天'}else{note={title:'tips',body,attachments:[],date:'今天'};saved.notes.unshift(note)}persist()}
+if(saved.triggerTipsVersion!==2){saved.triggerTips=[];saved.triggerTipsVersion=2;persist()}
+function registerTriggerTip(id,text){saved.triggerTips=Array.isArray(saved.triggerTips)?saved.triggerTips:[];const existing=saved.triggerTips.find(x=>x.id===id);if(existing)existing.text=text;else saved.triggerTips.push({id,text});saved.notes=Array.isArray(saved.notes)?saved.notes:[];let note=saved.notes.find(x=>String(x.title||'').toLowerCase()==='tips');const body=saved.triggerTips.map((tip,index)=>(index+1)+'. '+tip.text).join('\n');if(note){note.body=body;note.date=note.date||'今天'}else{note={title:'tips',body,attachments:[],date:'今天'};saved.notes.unshift(note)}persist()}
 
 // A post-detail view is transient: never restore it after an app reload.
 if(saved.xReplyOpen!==undefined&&saved.xReplyOpen!==null){saved.xReplyOpen=null;persist();}
@@ -51,9 +52,6 @@ const demoData={
  photos:[1,2,3,4,5,6,7].map(n=>({data:`photos/${n}.jpg`,demo:true}))
 };
 Object.entries(demoData).forEach(([key,value])=>{if(!Object.prototype.hasOwnProperty.call(saved,key))saved[key]=value});
-registerTriggerTip('shinyu-first-call','尝试给看起来很重要的那个人打个电话看看吧。');
-registerTriggerTip('shinyu-affirmative-reply','尝试回复一下对方的询问？');
-
 // Build social feeds from uploaded image groups once; timestamps are randomized once and then persisted.
 const socialAssetGroups={
  instagram:{
