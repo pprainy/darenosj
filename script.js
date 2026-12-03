@@ -185,7 +185,7 @@ saved.kakaotalk=kakaoRows.filter(x=>!familyNames.includes(x.to));
    {from:'me',text:'형 오늘 몇 시에 집에 가요?',translation:'哥哥你今天几点回家？',date:'16:13'},
    {from:'them',text:'여섯 시 조금 넘어서? 왜?',translation:'六点多吧，怎么了？',date:'16:14'},
    {from:'me',text:'내가 데리러 갈게!',translation:'我去接你吧！',date:'16:14'},
-   {from:'them',text:'ㅋㅋㅋ 갑자기 왜?',translation:'ㅋㅋㅋ怎么突然',date:'16:14'},
+   {from:'them',text:'ㅋㅋㅋ 갑자기 왜?',translation:'哈哈，怎么突然这么说？',date:'16:14'},
    {from:'them',text:'형 보고 싶었어?',translation:'想哥哥了？',date:'16:14'},
    {from:'me',text:'응, 형 너무 보고 싶어🥺',translation:'对呀好想哥哥🥺',date:'16:16'},
    {from:'me',text:'하루 못 봤다고 삼 년 같아',translation:'一日不见如隔三秋',date:'16:16'},
@@ -193,7 +193,7 @@ saved.kakaotalk=kakaoRows.filter(x=>!familyNames.includes(x.to));
    {from:'them',text:'헤어진 지 12시간도 안 됐는데',translation:'分开都没有12小时呢',date:'16:17'},
    {from:'them',text:'오늘 수업 없어?',translation:'今天没课了？',date:'16:17'},
    {from:'me',text:'응응',translation:'嗯嗯',date:'16:18'},
-   {from:'me',text:'회사 건물 아래에서 보자~ (｡-.-｡)',translation:'你公司楼下见～(｡-.-｡)',date:'16:18'},
+   {from:'me',text:'회사 건물 아래에서 보자~ (｡-.-｡)',translation:'公司楼下见～(｡-.-｡)',date:'16:18'},
    {from:'me',text:'사랑해',translation:'爱你',date:'16:19'},
    {from:'them',text:'응',translation:'好',date:'16:19'},
    {from:'them',text:'나도 사랑해',translation:'我也爱你',date:'16:19'},
@@ -352,7 +352,7 @@ function renderChatThread(app,person){
    {from:'me',text:'형 오늘 몇 시에 집에 가요?',translation:'哥哥你今天几点回家？',date:'16:13'},
    {from:'them',text:'여섯 시 조금 넘어서? 왜?',translation:'六点多吧，怎么了？',date:'16:14'},
    {from:'me',text:'내가 데리러 갈게!',translation:'我去接你吧！',date:'16:14'},
-   {from:'them',text:'ㅋㅋㅋ 갑자기 왜?',translation:'ㅋㅋㅋ怎么突然',date:'16:14'},
+   {from:'them',text:'ㅋㅋㅋ 갑자기 왜?',translation:'哈哈，怎么突然这么说？',date:'16:14'},
    {from:'them',text:'형 보고 싶었어?',translation:'想哥哥了？',date:'16:14'},
    {from:'me',text:'응, 형 너무 보고 싶어🥺',translation:'对呀好想哥哥🥺',date:'16:16'},
    {from:'me',text:'하루 못 봤다고 삼 년 같아',translation:'一日不见如隔三秋',date:'16:16'},
@@ -360,7 +360,7 @@ function renderChatThread(app,person){
    {from:'them',text:'헤어진 지 12시간도 안 됐는데',translation:'分开都没有12小时呢',date:'16:17'},
    {from:'them',text:'오늘 수업 없어?',translation:'今天没课了？',date:'16:17'},
    {from:'me',text:'응응',translation:'嗯嗯',date:'16:18'},
-   {from:'me',text:'회사 건물 아래에서 보자~ (｡-.-｡)',translation:'你公司楼下见～(｡-.-｡)',date:'16:18'},
+   {from:'me',text:'회사 건물 아래에서 보자~ (｡-.-｡)',translation:'公司楼下见～(｡-.-｡)',date:'16:18'},
    {from:'me',text:'사랑해',translation:'爱你',date:'16:19'},
    {from:'them',text:'응',translation:'好',date:'16:19'},
    {from:'them',text:'나도 사랑해',translation:'我也爱你',date:'16:19'},
@@ -377,7 +377,7 @@ function renderChatThread(app,person){
   const bubble=m.type==='call'?'<div class="kakao-call-log-bubble"><span class="kakao-call-log-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.4 16.35-2.35-2.35q-.225-.225-.212-.525t.212-.55q2.05-2.4 4.925-3.662T12 8q3.15 0 6.025 1.263T22.95 12.925q.2.25 .213.55t-.213.525l-2.35 2.35q-.2.2-.575.225t-.6-.15l-2.85-2.125q-.15-.112-.225-.262t-.075-.338v-3.475q-1.05-.4-2.137-.562T12 9.5q-1.05 0-2.137.163T7.725 10.225v3.475q0 .188-.075.338t-.225.262l-2.855 2.132q-.295.218-.612.195-.317-.023-.558-.277Z"/></svg></span><span class="kakao-call-log-label">'+esc(m.callStatus||'语音通话')+'</span>'+(m.duration?'<strong>'+esc(m.duration)+'</strong>':'')+'</div>':m.type==='voice' ?
    '<div class="kakao-voice-bubble"><button type="button" class="kakao-voice-play" data-action="voice-play" aria-label="语音加载中" disabled>▶</button><span class="kakao-voice-duration">00:04</span><audio class="kakao-voice-audio" preload="auto" playsinline src="'+esc(m.src||'assets/kakaotalk/voice/chat-voice-01.mp3')+'" aria-label="申惟哥哥的语音消息"></audio></div>' :
    '<div class="chat-bubble">'+(m.recalled?'你撤回了一条消息':esc(displayText))+'</div>';
-  const demoTranslation={'형 오늘 몇 시에 집에 가요?':'哥哥你今天几点回家？','여섯 시 조금 넘어서? 왜?':'六点多吧，怎么了？','내가 데리러 갈게!':'我去接你吧！','ㅋㅋㅋ 갑자기 왜?':'ㅋㅋㅋ怎么突然','형 보고 싶었어?':'想哥哥了？','응, 형 너무 보고 싶어🥺':'对呀好想哥哥🥺','하루 못 봤다고 삼 년 같아':'一日不见如隔三秋','한진……':'韩振……','헤어진 지 12시간도 안 됐는데':'分开都没有12小时呢','오늘 수업 없어?':'今天没课了？','응응':'嗯嗯','회사 건물 아래에서 보자~ (｡-.-｡)':'你公司楼下见～(｡-.-｡)','사랑해':'爱你','응':'好','나도 사랑해':'我也爱你','내가 더 사랑해!':'我更爱你！','……':'……'};
+  const demoTranslation={'형 오늘 몇 시에 집에 가요?':'哥哥你今天几点回家？','여섯 시 조금 넘어서? 왜?':'六点多吧，怎么了？','내가 데리러 갈게!':'我去接你吧！','ㅋㅋㅋ 갑자기 왜?':'哈哈，怎么突然这么说？','형 보고 싶었어?':'想哥哥了？','응, 형 너무 보고 싶어🥺':'对呀好想哥哥🥺','하루 못 봤다고 삼 년 같아':'一日不见如隔三秋','한진……':'韩振……','헤어진 지 12시간도 안 됐는데':'分开都没有12小时呢','오늘 수업 없어?':'今天没课了？','응응':'嗯嗯','회사 건물 아래에서 보자~ (｡-.-｡)':'公司楼下见～(｡-.-｡)','사랑해':'爱你','응':'好','나도 사랑해':'我也爱你','내가 더 사랑해!':'我更爱你！','……':'……'};
   const translationText=m.translation||demoTranslation[m.text]||kakaoChinese[m.text]||'';
   const smsTranslation=app==='messages'&&m.type!=='voice'?(m.translation||kakaoChinese[m.text]||(m.from==='me'&&Object.entries(chineseToKorean).find(([,ko])=>ko===m.text)?.[0])||''):'';
   const translation=(isKakao&&m.type!=='voice'&&m.type!=='call'&&translationText?'<div class="kakao-message-translation">'+esc(translationText)+'</div>':(isKakao&&m.type==='voice'&&m.showTranscript&&m.transcript?'<div class="kakao-message-translation">'+esc(m.transcript)+'</div>':''))||(app==='messages'&&smsTranslation?'<div class="kakao-message-translation sms-translation">'+esc(smsTranslation)+'</div>':'');
@@ -610,7 +610,7 @@ function renderApp(name){
   })[name]||'';
   const tab=saved.xTab||'for-you';const section=saved.xSection||'home';
   const tabs=[['for-you','为你推荐'],['following','正在关注']];
-  const xFriends=[['shinyu','申惟哥哥','🖤','오늘도 수고했어. 저녁은 꼭 챙겨 먹어.','今天也辛苦了，记得好好吃晚饭。',18],['dohoon','道勋哥','🤍','퇴근길에 좋은 노래 발견!','下班路上发现了一首好歌！',12],['youngjae','英宰哥','🌿','주말에는 조금 느긋하게.','周末就慢慢来吧。',9],['jihoon','志薰🪼','🪼','ㅋㅋㅋ 이거 진짜 웃기다','ㅋㅋㅋ这个真的很好笑',7],['kyungmin','炅潣','🐻','오늘 사진 한 장 📷','今天的一张照片 📷',11]];
+  const xFriends=[['shinyu','申惟哥哥','🖤','오늘도 수고했어. 저녁은 꼭 챙겨 먹어.','今天也辛苦了，记得好好吃晚饭。',18],['dohoon','道勋哥','🤍','퇴근길에 좋은 노래 발견!','下班路上发现了一首好歌！',12],['youngjae','英宰哥','🌿','주말에는 조금 느긋하게.','周末就慢慢来吧。',9],['jihoon','志薰🪼','🪼','ㅋㅋㅋ 이거 진짜 웃기다','哈哈哈，这个真的很好笑。',7],['kyungmin','炅潣','🐻','오늘 사진 한 장 📷','今天拍的一张照片 📷',11]];
   const visibleFriends=xFriends;
   const xPosts=(saved.posts_x||[]).filter(p=>tab!=='following'||p.username!=='hanjin_z');
   const feed=xPosts.map((p,i)=>{const u=p.username||'hanjin_z',n=p.name||socialPeople[u]||u,images=Array.isArray(p.images)&&p.images.length?p.images:(p.image?[p.image]:[]),media=images.length>1?`<div class="x-post-gallery">${images.map((src,k)=>`<img data-action="open-post-image" data-index="${(saved.posts_x||[]).indexOf(p)}" src="${esc(src)}" alt="帖子图片 ${k+1}" loading="lazy">`).join('')}</div>`:images.length?`<img class="x-post-image" src="${esc(images[0])}" alt="帖子图片" loading="lazy">`:'';const time=p.createdAt?new Date(p.createdAt).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';return `<article class="x-post">${platformAvatarMarkup('x',n,"x-avatar")}<div class="x-post-main"><div class="x-post-meta"><b>${esc(u)}</b><span>@${esc(u)} · ${time}</span><button aria-label="更多">•••</button></div>${p.body||p.caption?`<p>${esc(p.body||p.caption)}</p>`:''}${media}<div class="x-post-stats"><button data-action="x-reply" data-index="${(saved.posts_x||[]).indexOf(p)}" data-user="${esc(u)}" aria-label="回复">${socialIcon("reply")} <span>${(saved.xReplies?.[u]||[]).length}</span></button><button data-action="x-repost" data-index="${(saved.posts_x||[]).indexOf(p)}" data-user="${esc(u)}">${socialIcon("repost")} <span>0</span></button><button class="social-like ${saved.socialLikes?.x?.[u]?"is-liked":""}" data-action="social-like" data-network="x" data-user="${esc(u)}" aria-label="赞">${socialIcon("heart")} <span>${p.likes+(saved.socialLikes?.x?.[u]?1:0)}</span></button><button aria-label="浏览量">${socialIcon("stats")} <span>—</span></button><button aria-label="收藏">${socialIcon("bookmark")}</button><button aria-label="分享">${socialIcon("share")}</button></div></div></article>`}).join('');
@@ -753,7 +753,7 @@ let shinyuCallbackTimers=[];
 let kakaoCallSession=null,kakaoCallDurationTimer=null;
 let shinyuCallbackFlow=null;
 function isShinyuAffirmativeReply(value){const text=String(value||'').replace(/[，。！？、,.!?\s]/g,'');if(/(?:不是|没有|并非|不对|没捡到|没看到)/.test(text))return false;return /(?:嗯|恩|对|是的|没错|没问题|是|对的|确实|嗯嗯|对啊)/.test(text)}
-function queueShinyuLostPhoneReplies(item){if(!item||saved.shinyuLostPhoneStage!==1)return;registerTriggerTip('shinyu-next-message','留意对方接下来发来的消息。',3);saved.shinyuLostPhoneStage=2;persist();const replies=[{text:'...죄송합니다. 이 아이가 아마 휴대폰을 주머니에 넣고 없어진 줄도 몰랐나 봐요.',translation:'……抱歉，这孩子可能又把手机揣裤兜然后没注意落下了.'},{text:'잠시 동안 이걸 잘 보관해 주세요. 그 애가 휴대전화 없이 길을 잃을까 봐 걱정돼서 제가 먼저 가서 찾아볼게요.',translation:'麻烦您先保管一下，我怕他没手机会迷路，我先去找一下他。'}];[1500,3900].forEach((delay,index)=>{const timer=setTimeout(()=>{if(saved.shinyuLostPhoneStage!==2)return;const stamp=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false});item.thread=item.thread||[];item.thread.push({from:'them',text:replies[index].text,translation:replies[index].translation,date:stamp});item.body=replies[index].text;item.date=stamp;persist();updateLockKakaoNotification();if(currentApp==='kakaotalk'&&activeChat==='申惟哥哥'&&appView.classList.contains('open'))renderChatThread('kakaotalk','申惟哥哥');else showKakaoMessageBanner(replies[index].translation)},delay);shinyuCallbackTimers.push(timer)})}
+function queueShinyuLostPhoneReplies(item){if(!item||saved.shinyuLostPhoneStage!==1)return;registerTriggerTip('shinyu-next-message','留意对方接下来发来的消息。',3);saved.shinyuLostPhoneStage=2;persist();const replies=[{text:'...죄송합니다. 이 아이가 아마 휴대폰을 주머니에 넣고 없어진 줄도 몰랐나 봐요.',translation:'……抱歉，这孩子可能把手机放进了口袋，自己却没察觉手机已经不见了。'},{text:'잠시 동안 이걸 잘 보관해 주세요. 그 애가 휴대전화 없이 길을 잃을까 봐 걱정돼서 제가 먼저 가서 찾아볼게요.',translation:'麻烦您先保管一下，我怕他没手机会迷路，我先去找一下他。'}];[1500,3900].forEach((delay,index)=>{const timer=setTimeout(()=>{if(saved.shinyuLostPhoneStage!==2)return;const stamp=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false});item.thread=item.thread||[];item.thread.push({from:'them',text:replies[index].text,translation:replies[index].translation,date:stamp});item.body=replies[index].text;item.date=stamp;persist();updateLockKakaoNotification();if(currentApp==='kakaotalk'&&activeChat==='申惟哥哥'&&appView.classList.contains('open'))renderChatThread('kakaotalk','申惟哥哥');else showKakaoMessageBanner(replies[index].translation)},delay);shinyuCallbackTimers.push(timer)})}
 function clearShinyuCallbackTimers(){shinyuCallbackTimers.forEach(timer=>clearTimeout(timer));shinyuCallbackTimers=[];shinyuCallbackFlow=null}
 function showKakaoMessageBanner(message){const chatVisible=currentApp==='kakaotalk'&&activeChat==='申惟哥哥'&&appView.classList.contains('open');if(chatVisible)return;const host=$('.phone-frame')||document.body;host.querySelector('.kakao-message-banner')?.remove();const banner=document.createElement('button');banner.type='button';banner.className='kakao-message-banner';banner.dataset.action='kakao-notification-open';banner.innerHTML='<img class="kakao-banner-icon" src="icons/icon_kakaotalk.png" alt=""><span class="kakao-banner-copy"><span class="kakao-banner-head"><b>KakaoTalk</b><small>现在</small></span><strong>申惟哥哥</strong><span class="kakao-banner-message">'+esc(message)+'</span></span>';banner.addEventListener('click',openShinyuChatFromNotice);host.append(banner);const timer=setTimeout(()=>banner.remove(),4200);shinyuCallbackTimers.push(timer)}
 function maybeStartShinyuIncomingCall(flow){if(!flow||shinyuCallbackFlow!==flow||flow.callTimerStarted||flow.messagesDelivered<3||!flow.noticeOpened)return;flow.callTimerStarted=true;const timer=setTimeout(()=>{if(shinyuCallbackFlow!==flow)return;const chatVisible=currentApp==='kakaotalk'&&activeChat==='申惟哥哥'&&appView.classList.contains('open');if(!chatVisible){flow.callTimerStarted=false;return}const item=(saved.kakaotalk||[]).find(x=>x.to==='申惟哥哥');if(item){item.unread=false;persist()}startShinyuIncomingCall(flow)},4800);shinyuCallbackTimers.push(timer)}
