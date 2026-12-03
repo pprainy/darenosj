@@ -2235,3 +2235,17 @@ body { min-height: 100vh; min-height: 100dvh; }
 /* Browser search results: visible back control beside the address/search field. */
 .sim-app.browser .browser-form .browser-back-button{display:grid!important;place-items:center!important;flex:0 0 32px!important;width:32px!important;height:32px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#f0f0f4!important;color:#333!important}
 .sim-app.browser .browser-form .browser-back-button svg{width:19px!important;height:19px!important;stroke:currentColor!important;fill:none!important}
+
+/* Xiaohongshu search cards keep a real cover area, including typography-only covers. */
+.xiaohongshu .xhs-card-cover{display:flex!important;position:relative!important;width:100%!important;aspect-ratio:4/5!important;min-height:132px!important;max-height:285px!important;overflow:hidden!important;border-radius:8px!important;background:#f3f0ec!important}
+.xiaohongshu .xhs-card-cover>img{display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:cover!important}
+.xiaohongshu .xhs-text-cover{flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;padding:17px 13px 15px!important;box-sizing:border-box!important;color:#38332f!important}
+.xiaohongshu .xhs-cover-category{display:inline-flex!important;align-items:center!important;padding:4px 8px!important;border:1px solid currentColor!important;border-radius:20px!important;font-size:10px!important;line-height:1.2!important;opacity:.72!important}
+.xiaohongshu .xhs-text-cover>strong{display:block!important;width:100%!important;font-size:clamp(17px,5vw,22px)!important;font-weight:800!important;line-height:1.42!important;letter-spacing:-.4px!important;overflow-wrap:anywhere!important}
+.xiaohongshu .xhs-text-cover>small{font-size:9px!important;letter-spacing:1.7px!important;opacity:.55!important}
+.xiaohongshu .xhs-cover-warm{background:linear-gradient(145deg,#f6e8e3,#e9cfc8 58%,#d9bcb5)!important;color:#563e3a!important}
+.xiaohongshu .xhs-cover-paper{background:linear-gradient(145deg,#f5f1e7,#e8dfc9 60%,#d9ceb3)!important;color:#514b3d!important}
+.xiaohongshu .xhs-cover-travel{background:linear-gradient(145deg,#e4eee7,#c9ded2 58%,#b4cdbf)!important;color:#344d40!important}
+.xiaohongshu .xhs-cover-soft{background:linear-gradient(145deg,#f1eaf0,#e4d9e7 58%,#d3c4d8)!important;color:#514357!important}
+.xiaohongshu .xhs-cover-clean{background:linear-gradient(145deg,#f1eee8,#e3dfd5 58%,#d5d0c4)!important;color:#4b4942!important}
+.xiaohongshu .xhs-cover-photo{background:linear-gradient(145deg,#e9edf2,#d5dce6 58%,#c2cbd9)!important;color:#3e4858!important}
