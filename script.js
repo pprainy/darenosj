@@ -193,7 +193,7 @@ saved.kakaotalk=kakaoRows.filter(x=>!familyNames.includes(x.to));
    {from:'them',text:'헤어진 지 12시간도 안 됐는데',translation:'分开都没有12小时呢',date:'16:17'},
    {from:'them',text:'오늘 수업 없어?',translation:'今天没课了？',date:'16:17'},
    {from:'me',text:'응응',translation:'嗯嗯',date:'16:18'},
-   {from:'me',text:'회사 건물 앞에서 보자~ (｡-.-｡)',translation:'你公司楼下见～(｡-.-｡)',date:'16:18'},
+   {from:'me',text:'회사 건물 아래에서 보자~ (｡-.-｡)',translation:'你公司楼下见～(｡-.-｡)',date:'16:18'},
    {from:'me',text:'사랑해',translation:'爱你',date:'16:19'},
    {from:'them',text:'응',translation:'好',date:'16:19'},
    {from:'them',text:'나도 사랑해',translation:'我也爱你',date:'16:19'},
@@ -360,7 +360,7 @@ function renderChatThread(app,person){
    {from:'them',text:'헤어진 지 12시간도 안 됐는데',translation:'分开都没有12小时呢',date:'16:17'},
    {from:'them',text:'오늘 수업 없어?',translation:'今天没课了？',date:'16:17'},
    {from:'me',text:'응응',translation:'嗯嗯',date:'16:18'},
-   {from:'me',text:'회사 건물 앞에서 보자~ (｡-.-｡)',translation:'你公司楼下见～(｡-.-｡)',date:'16:18'},
+   {from:'me',text:'회사 건물 아래에서 보자~ (｡-.-｡)',translation:'你公司楼下见～(｡-.-｡)',date:'16:18'},
    {from:'me',text:'사랑해',translation:'爱你',date:'16:19'},
    {from:'them',text:'응',translation:'好',date:'16:19'},
    {from:'them',text:'나도 사랑해',translation:'我也爱你',date:'16:19'},
@@ -377,7 +377,7 @@ function renderChatThread(app,person){
   const bubble=m.type==='call'?'<div class="kakao-call-log-bubble"><span class="kakao-call-log-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.4 16.35-2.35-2.35q-.225-.225-.212-.525t.212-.55q2.05-2.4 4.925-3.662T12 8q3.15 0 6.025 1.263T22.95 12.925q.2.25 .213.55t-.213.525l-2.35 2.35q-.2.2-.575.225t-.6-.15l-2.85-2.125q-.15-.112-.225-.262t-.075-.338v-3.475q-1.05-.4-2.137-.562T12 9.5q-1.05 0-2.137.163T7.725 10.225v3.475q0 .188-.075.338t-.225.262l-2.855 2.132q-.295.218-.612.195-.317-.023-.558-.277Z"/></svg></span><span class="kakao-call-log-label">'+esc(m.callStatus||'语音通话')+'</span>'+(m.duration?'<strong>'+esc(m.duration)+'</strong>':'')+'</div>':m.type==='voice' ?
    '<div class="kakao-voice-bubble"><button type="button" class="kakao-voice-play" data-action="voice-play" aria-label="语音加载中" disabled>▶</button><span class="kakao-voice-duration">00:04</span><audio class="kakao-voice-audio" preload="auto" playsinline src="'+esc(m.src||'assets/kakaotalk/voice/chat-voice-01.mp3')+'" aria-label="申惟哥哥的语音消息"></audio></div>' :
    '<div class="chat-bubble">'+(m.recalled?'你撤回了一条消息':esc(displayText))+'</div>';
-  const demoTranslation={'형 오늘 몇 시에 집에 가요?':'哥哥你今天几点回家？','여섯 시 조금 넘어서? 왜?':'六点多吧，怎么了？','내가 데리러 갈게!':'我去接你吧！','ㅋㅋㅋ 갑자기 왜?':'ㅋㅋㅋ怎么突然','형 보고 싶었어?':'想哥哥了？','응, 형 너무 보고 싶어🥺':'对呀好想哥哥🥺','하루 못 봤을 뿐인데 삼 년은 못 본 것 같아':'一日不见如隔三秋','한진……':'韩振……','헤어진 지 12시간도 안 됐는데':'分开都没有12小时呢','오늘 수업 없어?':'今天没课了？','응응':'嗯嗯','회사 건물 앞에서 보자~ (｡-.-｡)':'你公司楼下见～(｡-.-｡)','사랑해':'爱你','응':'好','나도 사랑해':'我也爱你','내가 더 사랑해!':'我更爱你！','……':'……'};
+  const demoTranslation={'형 오늘 몇 시에 집에 가요?':'哥哥你今天几点回家？','여섯 시 조금 넘어서? 왜?':'六点多吧，怎么了？','내가 데리러 갈게!':'我去接你吧！','ㅋㅋㅋ 갑자기 왜?':'ㅋㅋㅋ怎么突然','형 보고 싶었어?':'想哥哥了？','응, 형 너무 보고 싶어🥺':'对呀好想哥哥🥺','하루 못 봤을 뿐인데 삼 년은 못 본 것 같아':'一日不见如隔三秋','한진……':'韩振……','헤어진 지 12시간도 안 됐는데':'分开都没有12小时呢','오늘 수업 없어?':'今天没课了？','응응':'嗯嗯','회사 건물 아래에서 보자~ (｡-.-｡)':'你公司楼下见～(｡-.-｡)','사랑해':'爱你','응':'好','나도 사랑해':'我也爱你','내가 더 사랑해!':'我更爱你！','……':'……'};
   const translationText=m.translation||demoTranslation[m.text]||kakaoChinese[m.text]||'';
   const smsTranslation=app==='messages'&&m.type!=='voice'?(m.translation||kakaoChinese[m.text]||(m.from==='me'&&Object.entries(chineseToKorean).find(([,ko])=>ko===m.text)?.[0])||''):'';
   const translation=(isKakao&&m.type!=='voice'&&m.type!=='call'&&translationText?'<div class="kakao-message-translation">'+esc(translationText)+'</div>':(isKakao&&m.type==='voice'&&m.showTranscript&&m.transcript?'<div class="kakao-message-translation">'+esc(m.transcript)+'</div>':''))||(app==='messages'&&smsTranslation?'<div class="kakao-message-translation sms-translation">'+esc(smsTranslation)+'</div>':'');
