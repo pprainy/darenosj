@@ -124,23 +124,24 @@ const socialCaptionSeeds={
  }
 };
 function seedSocialPostCaptions(){
- if(saved.socialCaptionSeedVersion===2)return;
+ if(saved.socialCaptionSeedVersion===3)return;
  ['instagram','x'].forEach(network=>{
   (saved['posts_'+network]||[]).forEach(post=>{
    if(!post?.assetPost||!post.username)return;
+   if(network==='x'&&['shinyu','hanjin_z'].includes(post.username)){post.caption='';post.body='';return;}
    const list=socialCaptionSeeds[network]?.[post.username]||[];
    const caption=list[Number(post.assetPost)-1]||'오늘 뭐 먹었는지부터 자랑하고 싶음.';
    post.caption=caption;post.body=caption;
   });
  });
- saved.socialCaptionSeedVersion=2;persist();
+ saved.socialCaptionSeedVersion=3;persist();
 }
 seedSocialPostCaptions();
 
 if(!document.getElementById('social-translation-styles')){const st=document.createElement('style');st.id='social-translation-styles';st.textContent='.social-translation-toggle{display:block;margin:5px 0 2px 0;padding:0;border:0;background:transparent;color:#687b91;font-size:13px;font-weight:500;cursor:pointer;text-align:left;line-height:1.5}.ig-post .social-translation-toggle{margin-left:0!important;padding-left:0!important}.social-translation-text{margin:3px 0 6px;color:#737373;font-size:13px;line-height:1.45}.x-translation-toggle{margin-top:2px}.x-translation-text{margin:4px 0 8px}';document.head.appendChild(st);}
 const socialPostTranslations={instagram:{shinyu:['下班后顺路来了一下，这里的氛围不错。','今天就是冲着这个来的。'],dohoon:['好久没试这个组合了ㅋㅋ 照片也拍得不错。','本来只想发一张，最后还是三张都发了。'],youngjae:['今天晚餐就吃这个！比想象中还好吃。','天气很好，所以出来走了走。喜欢这样的日子。'],jihoon:['今日晚餐：真的很好吃……下次还要来。','看到这个怎么可能忍得住不拍ㅋㅋ'],kyungmin:['今日晚餐：这个真的好吃🥰','面对好吃的东西就会安静下来……🤤','推荐这个搭配，还想再吃一次。'],hanjin_z:['今天来这里吃晚餐！比想象中好吃很多。','光顾着拍照，差点没趁热吃ㅋㅋ','这样的天气配上这样的风景就足够了。','和你在一起，什么都不做也很有趣。']},x:{shinyu:['别问是谁拍的，又是那个人。','今天负责拍照的是别人，模特嘛……还是老样子。','拍得不错，下次也拜托你了。','这人一拿起相机就特别认真ㅋㅋ','感觉比起我自己的照片，他更喜欢我拍他的。','今天换我来拍。幸好他挺喜欢。','旁边那个人一直逗我笑，照片都拍糊了。','觉得拍得不错就发了，已经征得同意。'],dohoon:['这个不发就亏了ㅋㅋㅋ','挑照片挑到最后决定全发。','谁更开心，看照片就知道了。'],youngjae:['今天也过得很开心！','这样的瞬间想一直记住。'],jihoon:['整理照片又忍不住看了好久ㅋㅋ','真的很好笑，不过照片拍不出当时的感觉。'],kyungmin:['今天晚餐选对了🥰','吃到好吃的东西，心情变好了。'],hanjin_z:['今日摄影师：还是那个人。','又是你拍的照片。太喜欢了，就发出来。','明明没叫你拍，结果相机已经举起来了ㅋㅋ','今天换我给你拍。拍得不错吧？','和你待在一起，照片就会越积越多。','这张照片是谁拍的，算是个公开的秘密。']}};
 function attachSocialPostTranslations(){
- ['instagram','x'].forEach(network=>{(saved['posts_'+network]||[]).forEach(post=>{if(!post?.assetPost||!post.username)return;const translated=socialPostTranslations[network]?.[post.username]?.[Number(post.assetPost)-1];if(translated)post.translation=translated;});});
+ ['instagram','x'].forEach(network=>{(saved['posts_'+network]||[]).forEach(post=>{if(!post?.assetPost||!post.username)return;if(network==='x'&&['shinyu','hanjin_z'].includes(post.username)){post.translation='';return;}const translated=socialPostTranslations[network]?.[post.username]?.[Number(post.assetPost)-1];if(translated)post.translation=translated;});});
  saved.socialTranslationSeedVersion=2;persist();
 }
 attachSocialPostTranslations();
@@ -865,7 +866,7 @@ appContent.addEventListener('click',async e=>{
   if(act==='ig-profile-tab'){saved.igProfileTab=e.target.closest('[data-tab]')?.dataset.tab||'grid';persist();renderApp('instagram');return}
   if(act==='ig-profile-open-post'){const idx=Number(e.target.closest('[data-index]')?.dataset.index),post=(saved.posts_instagram||[])[idx],src=post?(Array.isArray(post.images)&&post.images.length?post.images[0]:post.image):'';if(src)openPhotoViewer(src,idx);else{saved.igSection='home';persist();renderApp('instagram')}return}
   if(act==='ig-open-story'){toast('正在查看 '+(e.target.closest('[data-user]')?.dataset.user||'好友')+' 的快拍');return}
-  if(act==='social-translation-toggle'){e.preventDefault();const el=e.target.closest('[data-network][data-index]'),network=el?.dataset.network,index=Number(el?.dataset.index),translation=el?.parentElement?.querySelector(':scope > .social-translation-text')||el?.nextElementSibling;if(!network||!Number.isInteger(index)||index<0||!translation?.classList.contains('social-translation-text'))return;const open=translation.style.display==='none'||getComputedStyle(translation).display==='none';saved.socialTranslations=saved.socialTranslations||{};saved.socialTranslations[network]=saved.socialTranslations[network]||{};saved.socialTranslations[network][index]=open;translation.style.display=open?'block':'none';el.textContent=open?'收起翻译':'查看翻译';persist();return}
+  if(act==='social-translation-toggle'){e.preventDefault();const el=e.target.closest('.social-translation-toggle');const card=el?.closest('article');const translation=card?.querySelector('.social-translation-text');if(!el||!translation)return;const open=translation.style.display==='none'||!translation.style.display;saved.socialTranslations=saved.socialTranslations||{};const network=el.dataset.network||'instagram';const index=Number(el.dataset.index);saved.socialTranslations[network]=saved.socialTranslations[network]||{};if(Number.isInteger(index)&&index>=0)saved.socialTranslations[network][index]=open;translation.style.display=open?'block':'none';el.textContent=open?'收起翻译':'查看翻译';persist();return}
   if(act==='social-like'){const el=e.target.closest('[data-user]'),network=el?.dataset.network,user=el?.dataset.user;if(!network||!user)return;saved.socialLikes=saved.socialLikes||{};saved.socialLikes[network]=saved.socialLikes[network]||{};saved.socialLikes[network][user]=!saved.socialLikes[network][user];persist();renderApp(currentApp);return}
   if(act==='x-tab'){saved.xTab=e.target.closest('[data-tab]')?.dataset.tab||'for-you';saved.xSection='home';persist();renderApp('x');return}
   if(act==='x-menu-toggle'){saved.xMenuOpen=true;persist();renderApp('x');return}
