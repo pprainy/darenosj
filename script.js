@@ -131,6 +131,7 @@ attachSocialPostTranslations();
 
 
 if(saved.instagramFeedShuffleVersion!==1){const instagramRows=saved.posts_instagram||[];for(let i=instagramRows.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[instagramRows[i],instagramRows[j]]=[instagramRows[j],instagramRows[i]];}const instagramTimes=instagramRows.map(p=>p.createdAt||Date.now()).sort((a,b)=>b-a);instagramRows.forEach((p,i)=>{p.createdAt=instagramTimes[i]||Date.now()-i*86400000;});saved.posts_instagram=instagramRows;saved.instagramFeedShuffleVersion=1;persist();}
+if(saved.hanjinIgLastCaptionVersion!==1){const hanjinIg=(saved.posts_instagram||[]).filter(p=>p.username==='hanjin_z');const lastTwo=hanjinIg.slice(-2);if(lastTwo.length===2){lastTwo[0].caption='氛围感😎';lastTwo[0].body='氛围感😎';lastTwo[0].translation='';lastTwo[1].caption='📷';lastTwo[1].body='📷';lastTwo[1].translation='';saved.hanjinIgLastCaptionVersion=1;persist();}}
 // Include every image uploaded to the repository's Photos folder, without duplicating camera imports.
 saved.photos=saved.photos||[];
 for(let n=1;n<=11;n++){
