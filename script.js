@@ -104,6 +104,41 @@ function seedUploadedSocialFeeds(){
  persist();
 }
 seedUploadedSocialFeeds();
+
+const socialCaptionSeeds={
+ instagram:{
+  shinyu:["오늘의 기록. 천천히, 오래 기억하고 싶은 순간들 📷"],
+  dohoon:["사진은 그냥 못 지나치지 ㅋㅋ 마음에 드는 컷들 📸"],
+  youngjae:["작은 순간들이 모여서 좋은 하루가 되는 것 같아 ☀️"],
+  jihoon:["오늘도 말 많고 사진도 많음 ㅋㅋㅋ 🪼"],
+  kyungmin:["잘 먹고 잘 웃고 잘 지낸 날 🐣"],
+  hanjin_z:["요즘 좋아하는 순간들만 모아두기 ☁️","그냥 지나치기 아까워서 남겨두는 오늘 📷","좋아하는 것들로 채운 하루 🍀","나중에 다시 보면 더 좋을 기록들 🤍"]
+ },
+ x:{
+  shinyu:["오늘도 무사히. 다들 따뜻하게 입어요.","이 사진은 마음에 들어서 올림 ㅎㅎ","잠깐 쉬어가는 중 🌙","오늘 하루도 수고했어요.","별거 아닌 순간이 제일 오래 남기도 해.","사진 정리하다가 발견 📷","날씨 좋으면 기분도 조금 좋아짐.","잘 자요 🌙"],
+  dohoon:["이건 웃겨서 올려야 함 ㅋㅋㅋㅋ","오늘의 사진 투척 📸","ㅋㅋㅋㅋ 그냥 마음에 듦"],
+  youngjae:["오늘도 좋은 하루 보내요 ☀️","작은 행복 발견!"],
+  jihoon:["사진 또 가져왔습니다 ㅋㅋㅋ 🪼","오늘 있었던 일 다 말하려면 길어짐"],
+  kyungmin:["맛있는 거 먹으면 기분 최고 🐣","오늘도 잘 먹었습니다 ㅎㅎ"],
+  hanjin_z:["오늘 기록 📷","이 순간은 남겨두고 싶었어","요즘 이런 분위기가 좋아","별일 없어서 더 좋았던 날","잠깐의 여유 ☁️","오늘도 잘 보냈다 :)"]
+ }
+};
+function seedSocialPostCaptions(){
+ if(saved.socialCaptionSeedVersion===1)return;
+ ['instagram','x'].forEach(network=>{
+  (saved['posts_'+network]||[]).forEach(post=>{
+   if(!post?.assetPost||!post.username)return;
+   const list=socialCaptionSeeds[network]?.[post.username]||[];
+   const caption=list[Number(post.assetPost)-1]||'오늘의 작은 기록 ✨';
+   if(!post.caption)post.caption=caption;
+   if(!post.body)post.body=caption;
+  });
+ });
+ saved.socialCaptionSeedVersion=1;
+ persist();
+}
+seedSocialPostCaptions();
+
 if(saved.instagramFeedShuffleVersion!==1){const instagramRows=saved.posts_instagram||[];for(let i=instagramRows.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[instagramRows[i],instagramRows[j]]=[instagramRows[j],instagramRows[i]];}const instagramTimes=instagramRows.map(p=>p.createdAt||Date.now()).sort((a,b)=>b-a);instagramRows.forEach((p,i)=>{p.createdAt=instagramTimes[i]||Date.now()-i*86400000;});saved.posts_instagram=instagramRows;saved.instagramFeedShuffleVersion=1;persist();}
 // Include every image uploaded to the repository's Photos folder, without duplicating camera imports.
 saved.photos=saved.photos||[];
