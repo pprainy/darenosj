@@ -105,21 +105,9 @@ function seedUploadedSocialFeeds(){
 }
 seedUploadedSocialFeeds();
 
-const socialCaptionSeeds={
- instagram:{
-  shinyu:["오늘 사진은 이걸로. 마음에 드네.","잠깐 찍었는데 생각보다 잘 나왔어요."],
-  dohoon:["이 사진 표정 마음에 듦ㅋㅋ","몇 장 찍었는데 이게 제일 낫다."],
-  youngjae:["오늘 사진 한 장 남겨봅니다.","이런 분위기 좋아요. 사진도 잘 나왔다!"],
-  jihoon:["이 각도 괜찮은데?ㅋㅋ","사진 정리하다가 골라봤어요."],
-  kyungmin:["오늘 사진 꽤 마음에 들어 🥰","이날 분위기 잊기 전에 올려두기.","ㅋㅋㅋ 이 사진은 안 올릴 수 없지"],
-  hanjin_z:["오늘 사진은 이걸로. 꽤 마음에 들어.","이날 사진 더 풀어보기📷","그냥 지나치기 아까워서 올려둠.","이런 분위기 너무 좋아."]
- },
- x:{
-  shinyu:["",""],dohoon:["이건 안 올리면 손해ㅋㅋㅋ","사진 고르다가 다 올리기로 함","누가 더 신났는지 사진 보면 알 듯"],youngjae:["오늘도 즐겁게 보냈습니다!","이런 순간은 오래 기억하고 싶어요."],jihoon:["사진 정리하다가 또 한참 구경함ㅋㅋ","이건 진짜 웃겼는데 사진으로는 안 담기네"],kyungmin:["오늘 저녁 메뉴 성공 🥰","맛있는 거 먹고 기분 좋아짐"],hanjin_z:["",""]
- }
-};
+const socialCaptionSeeds={instagram:{shinyu:["오늘 사진은 이걸로. 마음에 드네.","잠깐 찍었는데 생각보다 잘 나왔어요."],dohoon:["이 사진 표정 마음에 듦ㅋㅋ","몇 장 찍었는데 이게 제일 낫다."],youngjae:["오늘 사진 한 장 남겨봅니다.","이런 분위기 좋아요. 사진도 잘 나왔다!"],jihoon:["이 각도 괜찮은데?ㅋㅋ","사진 정리하다가 골라봤어요."],kyungmin:["오늘 사진 꽤 마음에 들어 🥰","이날 분위기 잊기 전에 올려두기.","ㅋㅋㅋ 이 사진은 안 올릴 수 없지"],hanjin_z:["오늘 사진은 이걸로. 꽤 마음에 들어.","이날 사진 더 풀어보기📷","그냥 지나치기 아까워서 올려둠.","이런 분위기 너무 좋아."]},x:{shinyu:["",""],dohoon:["이건 안 올리면 손해ㅋㅋㅋ","사진 고르다가 다 올리기로 함","누가 더 신났는지 사진 보면 알 듯"],youngjae:["오늘도 즐겁게 보냈습니다!","이런 순간은 오래 기억하고 싶어요."],jihoon:["사진 정리하다가 또 한참 구경함ㅋㅋ","이건 진짜 웃겼는데 사진으로는 안 담기네"],kyungmin:["오늘 사진 꽤 잘 나왔다 🥰","이날 분위기 마음에 듦"],hanjin_z:["",""]}};
 function seedSocialPostCaptions(){
- if(saved.socialCaptionSeedVersion===4)return;
+ if(saved.socialCaptionSeedVersion===5)return;
  ['instagram','x'].forEach(network=>{
   (saved['posts_'+network]||[]).forEach(post=>{
    if(!post?.assetPost||!post.username)return;
@@ -129,15 +117,15 @@ function seedSocialPostCaptions(){
    post.caption=caption;post.body=caption;
   });
  });
- saved.socialCaptionSeedVersion=4;persist();
+ saved.socialCaptionSeedVersion=5;persist();
 }
 seedSocialPostCaptions();
 
 if(!document.getElementById('social-translation-styles')){const st=document.createElement('style');st.id='social-translation-styles';st.textContent='.social-translation-toggle{display:block;margin:5px 0 2px 0;padding:0;border:0;background:transparent;color:#687b91;font-size:13px;font-weight:500;cursor:pointer;text-align:left;line-height:1.5}.ig-post .ig-caption{margin-left:13px!important;margin-right:13px!important}.ig-post .social-translation-toggle{margin-left:13px!important;margin-right:13px!important;padding-left:0!important}.ig-post .social-translation-text{margin-left:13px!important;margin-right:13px!important}.social-translation-text{margin:3px 0 6px;color:#737373;font-size:13px;line-height:1.45}.x-translation-toggle{margin-top:2px}.x-translation-text{margin:4px 0 8px}';document.head.appendChild(st);}
-const socialPostTranslations={instagram:{shinyu:['下班后顺路来了一下，这里的氛围不错。','今天就是冲着这个来的。'],dohoon:['好久没试这个组合了ㅋㅋ 照片也拍得不错。','本来只想发一张，最后还是三张都发了。'],youngjae:['今天晚餐就吃这个！比想象中还好吃。','天气很好，所以出来走了走。喜欢这样的日子。'],jihoon:['今日晚餐：真的很好吃……下次还要来。','看到这个怎么可能忍得住不拍ㅋㅋ'],kyungmin:['今日晚餐：这个真的好吃🥰','面对好吃的东西就会安静下来……🤤','推荐这个搭配，还想再吃一次。'],hanjin_z:['今天来这里吃晚餐！比想象中好吃很多。','光顾着拍照，差点没趁热吃ㅋㅋ','这样的天气配上这样的风景就足够了。','和你在一起，什么都不做也很有趣。']},x:{shinyu:['别问是谁拍的，又是那个人。','今天负责拍照的是别人，模特嘛……还是老样子。','拍得不错，下次也拜托你了。','这人一拿起相机就特别认真ㅋㅋ','感觉比起我自己的照片，他更喜欢我拍他的。','今天换我来拍。幸好他挺喜欢。','旁边那个人一直逗我笑，照片都拍糊了。','觉得拍得不错就发了，已经征得同意。'],dohoon:['这个不发就亏了ㅋㅋㅋ','挑照片挑到最后决定全发。','谁更开心，看照片就知道了。'],youngjae:['今天也过得很开心！','这样的瞬间想一直记住。'],jihoon:['整理照片又忍不住看了好久ㅋㅋ','真的很好笑，不过照片拍不出当时的感觉。'],kyungmin:['今天晚餐选对了🥰','吃到好吃的东西，心情变好了。'],hanjin_z:['今日摄影师：还是那个人。','又是你拍的照片。太喜欢了，就发出来。','明明没叫你拍，结果相机已经举起来了ㅋㅋ','今天换我给你拍。拍得不错吧？','和你待在一起，照片就会越积越多。','这张照片是谁拍的，算是个公开的秘密。']}};
+const socialPostTranslations={instagram:{shinyu:['今天这张就发它了，挺喜欢的。','随手拍了一下，没想到效果还不错。'],dohoon:['挺喜欢这张的表情ㅋㅋ','拍了好几张，这张最好。'],youngjae:['留一张今天的照片。','很喜欢这种氛围，照片也拍得不错！'],jihoon:['这个角度还不错吧？ㅋㅋ','整理照片时挑出来的。'],kyungmin:['今天这张照片挺满意的🥰','把这天的氛围留住。','ㅋㅋㅋ 这张不发可惜了'],hanjin_z:['今天就发这张了，挺喜欢的。','再放几张那天拍的照片📷','觉得这样错过有点可惜，就发出来了。','真的很喜欢这种氛围。']},x:{shinyu:[],hanjin_z:[],dohoon:['这个不发就亏了ㅋㅋㅋ','挑照片挑到最后决定全发。','谁更开心，看照片就知道了。'],youngjae:['今天也过得很开心！','这样的瞬间想一直记住。'],jihoon:['整理照片又忍不住看了好久ㅋㅋ','真的很好笑，不过照片拍不出当时的感觉。'],kyungmin:['今天这张拍得不错🥰','很喜欢那天的氛围。']}};
 function attachSocialPostTranslations(){
  ['instagram','x'].forEach(network=>{(saved['posts_'+network]||[]).forEach(post=>{if(!post?.assetPost||!post.username)return;if(network==='x'&&['shinyu','hanjin_z'].includes(post.username)){post.translation='';return;}const translated=socialPostTranslations[network]?.[post.username]?.[Number(post.assetPost)-1];if(translated)post.translation=translated;});});
- saved.socialTranslationSeedVersion=2;persist();
+ saved.socialTranslationSeedVersion=3;persist();
 }
 attachSocialPostTranslations();
 
