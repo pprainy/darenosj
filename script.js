@@ -143,6 +143,56 @@ for(let n=1;n<=11;n++){
 const repositoryPhotoDates={1:[2026,10,27],2:[2026,10,27],3:[2026,10,27],4:[2026,10,27],5:[2026,10,8],6:[2026,10,8],7:[2026,10,8],8:[2026,11,1],9:[2026,9,29],10:[2026,9,29],11:[2026,9,18]};
 saved.photos.forEach(p=>{const match=typeof p.data==='string'&&p.data.match(/^photos\/(\d+)\.jpg$/);if(match){const parts=repositoryPhotoDates[Number(match[1])];if(parts)p.createdAt=new Date(parts[0],parts[1],parts[2],15,30).getTime();}else if(!p.createdAt)p.createdAt=Date.now();});
 persist();
+ 
+// Warm the browser image cache as soon as the page data is ready.
+// Avatars and the first visible feed/photo images are prioritized; the rest load gently in the background.
+function preloadImageUrls(urls,concurrency=3){
+ const queue=[...new Set(urls.filter(src=>typeof src==='string'&&src.trim()&&!/^data:|^blob:/i.test(src)))];
+ let next=0,active=0;
+ const pump=()=>{
+  while(active<concurrency&&next<queue.length){
+   const image=new Image();const src=queue[next++];active++;
+   image.decoding='async';image.fetchPriority='low';
+   image.onload=image.onerror=()=>{active--;pump()};
+   image.src=src;
+  }
+ };
+ pump();
+}
+(()=>{
+ const priority=[],deferred=[];
+ const add=(target,src)=>{if(typeof src==='string'&&src.trim()&&!/^data:|^blob:/i.test(src))target.push(src)};
+ ['hanjin','shinyu','dohoon','youngjae','jihoon','kyungmin'].forEach(user=>{
+  const fallback=user==='hanjin'?'avatar.jpg':user+'.jpg';
+  add(priority,'avatars/'+fallback);
+  const socialUser=user==='hanjin'?'hanjin_z':user;
+  ['instagram','x','kakaotalk'].forEach(platform=>{
+   const ext=platform==='x'&&['youngjae','jihoon','kyungmin'].includes(socialUser)?'png':'jpg';
+   add(priority,'social-assets/'+platform+'/avatars/'+socialUser+'/avatar.'+ext);
+  });
+ });
+ ['instagram','x','xiaohongshu'].forEach(network=>{
+  const rows=saved['posts_'+network]||[];
+  rows.slice(0,3).forEach(post=>{
+   (Array.isArray(post?.images)?post.images:[]).forEach(src=>add(priority,src));
+   add(priority,post?.image);
+  });
+  rows.forEach(post=>{
+   (Array.isArray(post?.images)?post.images:[]).forEach(src=>add(deferred,src));
+   add(deferred,post?.image);
+  });
+ });
+ (saved.photos||[]).slice(0,4).forEach(photo=>add(priority,photo?.data));
+ (saved.photos||[]).forEach(photo=>add(deferred,photo?.data));
+ preloadImageUrls(priority,4);
+ const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ if(!connection?.saveData&&!/^(slow-)?2g$/.test(connection?.effectiveType||'')){
+  const warmRemainder=()=>preloadImageUrls(deferred,2);
+  if('requestIdleCallback' in window)requestIdleCallback(warmRemainder,{timeout:2200});
+  else setTimeout(warmRemainder,1100);
+ }
+})();
+
 
  // Add requested calendar events once, without duplicating them on later launches.
  saved.events=saved.events||[];
